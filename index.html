@@ -1408,7 +1408,9 @@ finally{if(workspaceLoadingUserId===user.id){workspaceLoading=null;workspaceLoad
 }
 
 function initializeCloud(){
-const url=window.NEXUS_SUPABASE_URL,key=window.NEXUS_SUPABASE_ANON_KEY;
+const configuredUrl=typeof window.NEXUS_SUPABASE_URL==='string'?window.NEXUS_SUPABASE_URL.trim():'';
+const url=configuredUrl&&!/^https?:\/\//i.test(configuredUrl)?'https://'+configuredUrl:configuredUrl;
+const key=window.NEXUS_SUPABASE_ANON_KEY;
 if(!url||!key||url.includes('YOUR-PROJECT')||key.includes('YOUR-ANON-KEY'))return showConfigurationError('Supabase n’est pas encore configuré.');
 if(!window.supabase||typeof window.supabase.createClient!=='function')return showConfigurationError('La bibliothèque Supabase ne peut pas être chargée. Vérifiez votre connexion Internet.');
 try{cloudClient=window.supabase.createClient(url,key)}catch(error){return showConfigurationError('La configuration Supabase est invalide : '+error.message)}
