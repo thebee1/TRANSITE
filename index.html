@@ -545,7 +545,10 @@ try{const body=await response.json();if(body&&typeof body.error==='string')retur
 catch(parseError){return(error.message||'La fonction serveur a renvoyé une réponse invalide.')+' · '+parseError.message}
 }
 const message=error&&error.message?error.message:'La fonction serveur a échoué sans fournir de détail.';
-if(/failed to send a request to the edge function/i.test(message))return'Impossible de joindre l’Edge Function manage-member. Vérifiez qu’elle est déployée dans le même projet Supabase que supabase-config.js et que l’origine https://thebee1.github.io est autorisée. Détail : '+message;
+if(/failed to send a request to the edge function/i.test(message)){
+if(window.location.protocol==='file:')return'La page est ouverte comme fichier local (file://), origine refusée par Supabase. Ouvrez-la avec VS Code Live Server (http://localhost) ou sur https://thebee1.github.io, puis vérifiez que manage-member est déployée. Détail : '+message;
+return'Impossible de joindre l’Edge Function manage-member depuis '+window.location.origin+'. Vérifiez qu’elle est déployée dans le même projet Supabase et que cette origine est autorisée. Détail : '+message;
+}
 return message;
 }
 function setTheme(theme,persist=false){document.documentElement.dataset.theme=theme;if(persist)try{localStorage.setItem(THEME_KEY,theme)}catch(e){notify('Le thème est appliqué, mais sa préférence n’a pas pu être sauvegardée.')}}
