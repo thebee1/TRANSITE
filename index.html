@@ -1410,6 +1410,26 @@ const today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
 const dateFR=d=>d?d.split('-').reverse().join('/'):'';
 const clockLabel=()=>new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date());
+const isNetworkFailure=error=>{
+const name=error&&error.name?String(error.name):'';
+const message=error&&error.message?String(error.message):String(error||'');
+return name==='TypeError'||/failed to fetch|networkerror|network request failed|load failed/i.test(message);
+};
+async function retryNetworkOperation(operation,attempts=3){
+let lastError=null;
+for(let attempt=1;attempt<=attempts;attempt++){
+try{
+const result=await operation();
+if(!result||!result.error||!isNetworkFailure(result.error))return result;
+lastError=result.error;
+}catch(error){
+if(!isNetworkFailure(error))throw error;
+lastError=error;
+}
+if(attempt<attempts)await new Promise(resolve=>setTimeout(resolve,300*attempt));
+}
+return{data:null,error:lastError};
+}
 const resizeCompanyLogo=file=>new Promise((resolve,reject)=>{
 if(!file)return resolve('');
 if(!['image/png','image/jpeg','image/webp'].includes(file.type))return reject(new Error('Choisissez un logo PNG, JPEG ou WebP.'));
@@ -2468,9 +2488,12 @@ if(workspaceLoading&&workspaceLoadingUserId===user.id)return workspaceLoading;
 if(activeUser&&activeUser.id!==user.id)stopMessageSync();
 activeUser=user;appReady=false;readyUserId=null;syncStatus='idle';$('#app-shell').hidden=true;workspaceLoadingUserId=user.id;
 workspaceLoading=(async()=>{
-const{data:membership,error:membershipError}=await cloudClient.from('erp_memberships').select('workspace_id,role').eq('user_id',user.id).maybeSingle();
+const{data:membership,error:membershipError}=await retryNetworkOperation(()=>cloudClient.from('erp_memberships').select('workspace_id,role').eq('user_id',user.id).maybeSingle());
 if(activeUser?.id!==user.id)return;
-if(membershipError){renderAuth('login','Impossible de vérifier l’accès à l’entreprise. Vérifiez la configuration SQL Supabase : '+membershipError.message);return}
+if(membershipError){
+const networkMessage=isNetworkFailure(membershipError)?'Connexion réseau à Supabase interrompue. Vérifiez votre connexion Internet, puis rechargez la page.':'Impossible de vérifier l’accès à l’entreprise. Vérifiez la configuration SQL Supabase : '+membershipError.message;
+renderAuth('login',networkMessage);return;
+}
 if(!membership){
 currentWorkspaceId=null;currentWorkspaceName='';currentWorkspaceCompanyEmail='';currentWorkspaceLogoUrl='';membershipRole='member';legacyImportAllowed=false;
 const{data:setupStatus,error:setupStatusError}=await cloudClient.functions.invoke('manage-member',{body:{action:'setup-status'}});
@@ -2479,9 +2502,12 @@ if(setupStatus&&setupStatus.canCreateCompany===true)renderWorkspaceSetup(user);
 else renderAuth('login','Ce compte n’est pas attribué à l’entreprise. Demandez à l’admin de créer votre compte.');
 return;
 }
-const{data:workspace,error:workspaceError}=await cloudClient.from('erp_workspaces').select('id,name,company_email,logo_url,payload').eq('id',membership.workspace_id).single();
+const{data:workspace,error:workspaceError}=await retryNetworkOperation(()=>cloudClient.from('erp_workspaces').select('id,name,company_email,logo_url,payload').eq('id',membership.workspace_id).single());
 if(activeUser?.id!==user.id)return;
-if(workspaceError){renderAuth('login','Impossible de charger l’espace d’entreprise : '+workspaceError.message);return}
+if(workspaceError){
+const networkMessage=isNetworkFailure(workspaceError)?'Connexion réseau à Supabase interrompue. Vérifiez votre connexion Internet, puis rechargez la page.':'Impossible de charger l’espace d’entreprise : '+workspaceError.message;
+renderAuth('login',networkMessage);return;
+}
 if(!workspace||typeof workspace.id!=='string'||typeof workspace.name!=='string'||typeof workspace.company_email!=='string'||typeof workspace.logo_url!=='string'){renderAuth('login','L’espace d’entreprise est invalide. Contactez l’administrateur.');return}
 if(normalizeCompanyName(enteredCompany)!==normalizeCompanyName(workspace.name)){
 companyGateError='Ce nom d’entreprise ne correspond pas au compte connecté. Vérifiez le nom puis réessayez.';
