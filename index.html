@@ -1827,8 +1827,10 @@ if(password.length<12||password.length>128){message.textContent='Choisissez un m
 if(password!==confirmation){message.textContent='Les deux mots de passe ne correspondent pas.';return}
 button.disabled=true;message.textContent='';output.innerHTML='';
 try{
-const{data,error}=await cloudClient.functions.invoke('manage-member',{body:{action:'create',email,password}});
-if(error)throw error;
+const session=await cloudClient.auth.getSession();
+const accessToken=session.data.session&&session.data.session.access_token;
+if(!accessToken)throw new Error('Session utilisateur requise.');
+const data=await edgeFunctionRequest({action:'create',email,password},accessToken);
 if(!data||typeof data.email!=='string')throw new Error('Le serveur n’a pas confirmé la création du compte.');
 form.reset();
 output.innerHTML=`<div class="auth-notice"><b>Compte créé pour ${esc(data.email)}</b><p>Transmettez ces identifiants au membre par un canal sûr. Aucun e-mail ne lui a été envoyé ; il pourra changer son mot de passe dans Mon compte.</p><p><b>E-mail :</b> <code>${esc(data.email)}</code><br><b>Mot de passe initial :</b> <code>${esc(password)}</code></p><button type="button" class="b" data-copy-member-credentials>Copier les identifiants</button></div>`;
@@ -1870,13 +1872,23 @@ if(membershipRole!=='admin')return;
 const list=$('#team-members-list');if(!list)return;
 list.textContent='Chargement des membres…';
 try{
-const{data,error}=await cloudClient.rpc('get_erp_members');if(error)throw error;
-list.innerHTML=data.map(member=>`<div class="team-member"><span><b>${esc(member.email)}</b><small>${member.role==='admin'?'Admin':'Membre'} · ${new Date(member.created_at).toLocaleDateString('fr-FR')}</small></span>${member.role==='member'?`<button type="button" class="b d" data-remove-member="${esc(member.member_id)}">Retirer</button>`:''}</div>`).join('')||'<p class="mu">Aucun membre.</p>';
+const session=await cloudClient.auth.getSession();
+const accessToken=session.data.session&&session.data.session.access_token;
+if(!accessToken)throw new Error('Session utilisateur requise.');
+const{members}=await edgeFunctionRequest({action:'members-list'},accessToken);
+if(!Array.isArray(members))throw new Error('La liste des membres est invalide.');
+list.innerHTML=members.map(member=>`<div class="team-member"><span><b>${esc(member.email)}</b><small>${member.role==='admin'?'Admin':'Membre'} · ${new Date(member.created_at).toLocaleDateString('fr-FR')}</small></span>${member.role==='member'?`<button type="button" class="b d" data-remove-member="${esc(member.member_id)}">Retirer</button>`:''}</div>`).join('')||'<p class="mu">Aucun membre.</p>';
 }catch(error){list.textContent='Impossible de charger les membres : '+(error.message||'erreur inconnue')}
 };
 A.removeMember=async memberId=>{
 if(membershipRole!=='admin'||!window.confirm('Retirer ce membre de l’entreprise ?'))return;
-try{const{error}=await cloudClient.functions.invoke('manage-member',{body:{action:'remove',memberId}});if(error)throw error;notify('Compte du membre supprimé.');await A.loadMembers()}
+try{
+const session=await cloudClient.auth.getSession();
+const accessToken=session.data.session&&session.data.session.access_token;
+if(!accessToken)throw new Error('Session utilisateur requise.');
+await edgeFunctionRequest({action:'remove',memberId},accessToken);
+notify('Compte du membre supprimé.');await A.loadMembers()
+}
 catch(error){notify('Suppression impossible : '+(await functionErrorMessage(error)))}
 };
 A.quickAdd=()=>{if(currentRoute==='admin'){modal('Ajouter un élément',`<p class="mu">Choisissez le type d’élément à créer.</p><div class="admin-actions">${btn('Contact',`A.closeQuickAddAndEdit('contacts')`,'p')}${btn('Dossier transit',`A.closeQuickAddAndEdit('transitFiles')`)}${btn('Conteneur',`A.closeQuickAddAndEdit('containers')`)}${btn('Déclaration douane',`A.closeQuickAddAndEdit('customs')`)}${btn('Produit',`A.closeQuickAddAndEdit('products')`)}${btn('Employé',`A.closeQuickAddAndEdit('employees')`)}${btn('Projet',`A.closeQuickAddAndEdit('projects')`)}${btn('Tâche',`A.closeQuickAddAndEdit('tasks')`)}${btn('Écriture',`A.closeQuickAddAndEdit('entries')`)}${btn('Document',`A.closeQuickAddAndEdit('docs')`)}${btn('Devis',`A.closeQuickAddAndEditDoc('quotes')`)}${btn('Facture',`A.closeQuickAddAndEditDoc('invoices')`)}</div>`,null,true);return}
