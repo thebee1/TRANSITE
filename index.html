@@ -1430,6 +1430,34 @@ if(attempt<attempts)await new Promise(resolve=>setTimeout(resolve,300*attempt));
 }
 return{data:null,error:lastError};
 }
+async function refreshMembershipAfterNetworkFailure(userId){
+try{
+const refresh=await cloudClient.auth.refreshSession();
+if(refresh.error){
+if(isNetworkFailure(refresh.error))return{networkFailure:true};
+await clearLocalAuthSession();
+return{sessionExpired:true};
+}
+const userResult=await cloudClient.auth.getUser();
+if(userResult.error||!userResult.data.user){
+await clearLocalAuthSession();
+return{sessionExpired:true};
+}
+const membership=await retryNetworkOperation(()=>cloudClient.from('erp_memberships').select('workspace_id,role').eq('user_id',userId).maybeSingle());
+return{membership};
+}catch(error){
+if(isNetworkFailure(error))return{networkFailure:true};
+await clearLocalAuthSession();
+return{sessionExpired:true};
+}
+}
+async function clearLocalAuthSession(){
+try{await cloudClient.auth.signOut({scope:'local'})}
+catch(error){}
+try{
+Object.keys(localStorage).filter(key=>key.includes('auth-token')||key.includes('supabase.auth')).forEach(key=>localStorage.removeItem(key));
+}catch(error){}
+}
 const resizeCompanyLogo=file=>new Promise((resolve,reject)=>{
 if(!file)return resolve('');
 if(!['image/png','image/jpeg','image/webp'].includes(file.type))return reject(new Error('Choisissez un logo PNG, JPEG ou WebP.'));
@@ -2488,11 +2516,28 @@ if(workspaceLoading&&workspaceLoadingUserId===user.id)return workspaceLoading;
 if(activeUser&&activeUser.id!==user.id)stopMessageSync();
 activeUser=user;appReady=false;readyUserId=null;syncStatus='idle';$('#app-shell').hidden=true;workspaceLoadingUserId=user.id;
 workspaceLoading=(async()=>{
-const{data:membership,error:membershipError}=await retryNetworkOperation(()=>cloudClient.from('erp_memberships').select('workspace_id,role').eq('user_id',user.id).maybeSingle());
+let membershipResult=await retryNetworkOperation(()=>cloudClient.from('erp_memberships').select('workspace_id,role').eq('user_id',user.id).maybeSingle());
+let membership=membershipResult.data, membershipError=membershipResult.error;
 if(activeUser?.id!==user.id)return;
 if(membershipError){
-const networkMessage=isNetworkFailure(membershipError)?'Connexion réseau à Supabase interrompue. Vérifiez votre connexion Internet, puis rechargez la page.':'Impossible de vérifier l’accès à l’entreprise. Vérifiez la configuration SQL Supabase : '+membershipError.message;
-renderAuth('login',networkMessage);return;
+if(isNetworkFailure(membershipError)){
+const refreshed=await refreshMembershipAfterNetworkFailure(user.id);
+if(refreshed.sessionExpired){
+renderAuth('login','Votre session a expiré. Reconnectez-vous pour accéder à l’entreprise.');
+return;
+}
+if(refreshed.networkFailure){
+renderAuth('login','Connexion réseau à Supabase interrompue. Vérifiez votre connexion Internet, puis rechargez la page.');
+return;
+}
+if(refreshed.membership.error){
+renderAuth('login','Impossible de vérifier l’accès à l’entreprise : '+refreshed.membership.error.message);
+return;
+}
+membership=refreshed.membership.data;
+}else{
+renderAuth('login','Impossible de vérifier l’accès à l’entreprise. Vérifiez la configuration SQL Supabase : '+membershipError.message);return;
+}
 }
 if(!membership){
 currentWorkspaceId=null;currentWorkspaceName='';currentWorkspaceCompanyEmail='';currentWorkspaceLogoUrl='';membershipRole='member';legacyImportAllowed=false;
