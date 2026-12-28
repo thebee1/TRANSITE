@@ -323,8 +323,23 @@ button.dashboard-row:hover{color:var(--ac)}
 .dashboard-row:last-child{border-bottom:0}
 .dashboard-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dashboard-row>span:last-child{flex:none}
+.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.quick-action{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.quick-action:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:var(--shadow-hover)}
+.quick-action i{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:8px;background:var(--s2);color:var(--ac);font-style:normal;font-size:17px;font-weight:700}
+.quick-action span{min-width:0}
+.quick-action b,.quick-action small{display:block}
+.quick-action b{font-size:12px}
+.quick-action small{margin-top:2px;color:var(--mu);font-size:10px;line-height:1.35}
+.operations-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.operation-status{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+.operation-status i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--gr);box-shadow:0 0 0 4px rgba(8,127,91,.12)}
+.operation-status span{min-width:0}
+.operation-status b,.operation-status small{display:block}
+.operation-status b{font-size:12px}
+.operation-status small{margin-top:2px;color:var(--mu);font-size:10px}
 @media(max-width:1050px){.primary-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.secondary-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:800px){.attention-list{grid-template-columns:1fr}}
+@media(max-width:800px){.attention-list{grid-template-columns:1fr}.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.operations-status{grid-template-columns:1fr}}
 @media(max-width:520px){.primary-kpis,.secondary-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-kpi{padding:10px}.dash-kpi b{font-size:17px}.dashboard-grid{grid-template-columns:1fr}.dashboard-panel{padding:12px}.dashboard-panel .month-chart{height:125px}}
 :root[data-theme="light"] .module-nav .nv.on{color:#202124}
 :root[data-theme="dark"] .module-nav .nv.on{color:var(--tx)}
@@ -443,30 +458,44 @@ main{display:none!important}
 .app-shell{display:flex;flex-direction:column;min-height:100vh;width:100%}
 #app-shell[hidden]{display:none}
 #auth-screen[hidden]{display:none}
-.auth-screen{position:relative;isolation:isolate;display:grid;min-height:100vh;place-items:center;padding:28px;background:radial-gradient(ellipse at 18% 18%,rgba(52,104,232,.15),transparent 42%),linear-gradient(135deg,var(--bg),var(--s2))}
-.auth-card{position:relative;width:min(100%,460px);overflow:hidden;padding:36px;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--shadow-hover);backdrop-filter:blur(14px)}
-.auth-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--ac),var(--gr))}
+.auth-screen{position:relative;isolation:isolate;display:grid;min-height:100vh;place-items:center;padding:28px;background:#073c35}
+.auth-screen:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 22%,rgba(217,146,32,.12),transparent 34%),linear-gradient(115deg,rgba(255,255,255,.025),transparent 48%);pointer-events:none}
+.auth-layout{position:relative;width:min(100%,1080px);display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,490px);align-items:center;gap:70px}
+.auth-visual{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f8f3e9}
+.auth-symbol{width:176px;height:176px;display:grid;place-items:center;margin-bottom:28px;position:relative;border-radius:50%;background:rgba(217,146,32,.08);border:1px solid rgba(217,146,32,.28)}
+.auth-symbol:before,.auth-symbol:after{content:"";position:absolute;border-radius:50%;border:2px solid #d99220}
+.auth-symbol:before{inset:23px;border-left-color:transparent;transform:rotate(-24deg)}
+.auth-symbol:after{inset:50px;border-right-color:transparent;transform:rotate(28deg)}
+.auth-symbol span{position:relative;z-index:1;color:#d99220;font:800 78px/1 Georgia,"Times New Roman",serif;letter-spacing:-.12em;text-shadow:0 8px 24px rgba(0,0,0,.28)}
+.auth-visual h1{margin:0;font:700 42px/1.1 Georgia,"Times New Roman",serif;letter-spacing:.08em}
+.auth-visual p{max-width:440px;margin:14px 0 0;color:#b9cbc7;font-size:13px;letter-spacing:.02em}
+.auth-card{position:relative;width:min(100%,490px);overflow:hidden;padding:38px 40px;background:#fff;border:1px solid rgba(255,255,255,.62);border-radius:18px;box-shadow:0 28px 70px rgba(0,0,0,.28)}
+.auth-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#d99220,#f3b55d)}
 .auth-brand{display:flex;align-items:center;gap:15px;margin-bottom:30px}
 .auth-brand img{width:62px;height:62px;padding:5px;object-fit:contain;background:var(--s1);border:1px solid var(--bd);border-radius:17px}
 .auth-brand h1{margin:1px 0 0;font-size:22px;letter-spacing:-.04em}
 .auth-brand p{margin:2px 0 0;color:var(--mu);font-size:12px}
-.auth-kicker,.auth-eyebrow{color:var(--ac);font-size:10px;font-weight:750;letter-spacing:.13em}
-.auth-card h2{margin:5px 0 7px;font-size:27px;letter-spacing:-.04em}
-.auth-card .auth-description{margin:0;color:var(--mu);font-size:13px}
+.auth-kicker,.auth-eyebrow{color:#b87916;font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.auth-card h2{margin:5px 0 7px;color:#173f39;font:700 30px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.auth-card .auth-description{margin:0;color:#637a76;font-size:13px}
 .auth-card form{display:grid;gap:8px;margin-top:22px}
-.auth-card label{margin:5px 0 0;color:var(--tx);font-size:12px;font-weight:650}
-.auth-card input{min-height:48px;padding:10px 12px;background:var(--s1);border-radius:10px}
-.auth-card input:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(52,104,232,.14)}
+.auth-card label{margin:5px 0 0;color:#173f39;font-size:12px;font-weight:650}
+.auth-card input{min-height:48px;padding:10px 12px;background:#f8fbfa;border:1px solid #c9d7d4;color:#173f39;border-radius:10px}
+.auth-card input:focus{border-color:#d99220;box-shadow:0 0 0 3px rgba(217,146,32,.16)}
 .auth-card .b{width:100%;min-height:48px;margin-top:12px;border-radius:10px;font-weight:650}
-.auth-card .b.p{background:linear-gradient(105deg,var(--ac),#5286ef);border-color:transparent;box-shadow:0 7px 18px rgba(52,104,232,.22)}
+.auth-card .b.p{background:linear-gradient(105deg,#d99220,#c97d10);border-color:transparent;color:#fff;box-shadow:0 7px 18px rgba(217,146,32,.24)}
 .auth-card .b:disabled{opacity:.68;cursor:wait}
 .auth-hint{margin-top:-3px;color:var(--mu);font-size:11px}
-.auth-switch{display:block;width:100%;margin-top:20px;padding:15px 0 0;border:0;border-top:1px solid var(--bd);background:transparent;color:var(--ac);font:inherit;font-weight:600;cursor:pointer}
+.auth-switch{display:block;width:100%;margin-top:20px;padding:15px 0 0;border:0;border-top:1px solid #dce6e4;background:transparent;color:#b87916;font:inherit;font-weight:600;cursor:pointer}
 .auth-switch:hover{text-decoration:underline}
 .auth-error{min-height:20px;margin-top:10px;color:var(--dg);font-size:12px;overflow-wrap:anywhere}
 .auth-notice{margin:10px 0;padding:10px;border:1px solid var(--bd);background:var(--s2);overflow-wrap:anywhere}
 .auth-config-error{max-width:560px}
 .admin-account{overflow-wrap:anywhere}
+@media(max-width:800px){
+.auth-layout{grid-template-columns:1fr;gap:0}
+.auth-visual{display:none}
+}
 @media(max-width:600px){
 .auth-screen{padding:18px}
 .auth-card{padding:29px 21px;border-radius:17px}
@@ -480,6 +509,273 @@ main{display:none!important}
 .admin-actions>.b{flex:1 1 135px}
 .table-wrap{max-width:100%}
 input,select,textarea,.b{font-size:16px}
+}
+
+/* Remplacement du bleu visible dans la barre de navigation */
+.module-nav .nv.on{
+  background:#fff!important;
+  border-color:#fff!important;
+  color:#087f5b!important;
+}
+.module-nav .nv.on:after{
+  background:#fff!important;
+}
+.module-nav .nv.on i{
+  background:#fff!important;
+  color:#087f5b!important;
+}
+.module-nav{
+  background:#087f5b!important;
+  border-bottom-color:#087f5b!important;
+}
+.module-nav .nv{
+  color:#fff!important;
+}
+.module-nav .nv:hover{
+  background:rgba(255,255,255,.14)!important;
+  color:#fff!important;
+}
+.module-nav .nv:hover i{
+  color:#fff!important;
+}
+.b.p{
+  background:#087f5b!important;
+  border-color:#087f5b!important;
+  color:#fff!important;
+}
+.b.p:hover{
+  background:#066c4d!important;
+  border-color:#066c4d!important;
+}
+
+/* Tableau de bord : vert uniquement */
+#page-content.dashboard-page{
+  --ac:#087f5b;
+  --gr:#087f5b;
+  --dg:#087f5b;
+  --wn:#087f5b;
+  --tone:#087f5b;
+}
+#page-content.dashboard-page .dashboard-eyebrow,
+#page-content.dashboard-page .dash-kpi,
+#page-content.dashboard-page .dash-kpi-head,
+#page-content.dashboard-page .dash-kpi small,
+#page-content.dashboard-page .panel-link,
+#page-content.dashboard-page .dashboard-bar,
+#page-content.dashboard-page .dashboard-row,
+#page-content.dashboard-page .attention-icon,
+#page-content.dashboard-page .attention-arrow,
+#page-content.dashboard-page .empty-attention{
+  color:#087f5b!important;
+}
+#page-content.dashboard-page .dash-kpi,
+#page-content.dashboard-page .dashboard-attention,
+#page-content.dashboard-page .dashboard-panel,
+#page-content.dashboard-page .attention-item,
+#page-content.dashboard-page .panel-link{
+  border-color:#087f5b!important;
+}
+#page-content.dashboard-page .dash-kpi,
+#page-content.dashboard-page .dashboard-attention,
+#page-content.dashboard-page .dashboard-panel,
+#page-content.dashboard-page .attention-item,
+#page-content.dashboard-page .panel-link,
+#page-content.dashboard-page .attention-count,
+#page-content.dashboard-page .attention-icon,
+#page-content.dashboard-page .dash-kpi-head i{
+  background:#fff!important;
+}
+#page-content.dashboard-page .dash-kpi{
+  border-top-color:#087f5b!important;
+  border-left-color:#087f5b!important;
+}
+#page-content.dashboard-page .tone-blue,
+#page-content.dashboard-page .tone-warning,
+#page-content.dashboard-page .tone-danger,
+#page-content.dashboard-page .tone-green,
+#page-content.dashboard-page .tone-purple,
+#page-content.dashboard-page .tone-neutral{
+  --tone:#087f5b!important;
+}
+#page-content.dashboard-page .month-column i,
+#page-content.dashboard-page .tr i{
+  background:#087f5b!important;
+}
+#page-content.dashboard-page .attention-count.has-alert,
+#page-content.dashboard-page .badge.g,
+#page-content.dashboard-page .badge.w,
+#page-content.dashboard-page .badge.r{
+  border-color:#087f5b!important;
+  background:#fff!important;
+  color:#087f5b!important;
+}
+
+/* Page de connexion premium */
+.auth-screen{
+  padding:34px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(242,138,24,.30),transparent 28%),
+    radial-gradient(circle at 88% 82%,rgba(255,255,255,.10),transparent 30%),
+    linear-gradient(135deg,#063e33 0%,#087f5b 55%,#045c45 100%)!important;
+}
+.auth-screen:before{
+  opacity:.55;
+  background:
+    linear-gradient(120deg,transparent 0 48%,rgba(255,255,255,.08) 48% 48.25%,transparent 48.25%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 22px)!important;
+}
+.auth-layout{
+  width:min(100%,1160px);
+  grid-template-columns:minmax(0,1fr) minmax(420px,510px);
+  gap:82px;
+}
+.auth-visual{
+  position:relative;
+  min-height:570px;
+  align-items:flex-start;
+  text-align:left;
+  color:#fff;
+}
+.auth-visual:before{
+  content:"";
+  position:absolute;
+  left:-60px;
+  top:-40px;
+  width:390px;
+  height:390px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 54px rgba(255,255,255,.035),0 0 0 108px rgba(255,255,255,.025);
+}
+.auth-symbol{
+  width:132px;
+  height:132px;
+  margin:42px 0 34px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:0 18px 50px rgba(0,0,0,.18);
+}
+.auth-symbol:before{inset:18px;border-color:#f28a18;border-left-color:transparent}
+.auth-symbol:after{inset:42px;border-color:#fff;border-right-color:transparent}
+.auth-symbol span{color:#fff;font-size:58px;text-shadow:none}
+.auth-visual h1{font-size:50px;letter-spacing:.12em;text-shadow:0 8px 30px rgba(0,0,0,.18)}
+.auth-visual p{max-width:480px;color:#fff;font-size:14px;line-height:1.75}
+.auth-visual-caption{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:28px;
+  color:#fff;
+  font-size:12px;
+  letter-spacing:.04em;
+}
+.auth-visual-caption:before{
+  content:"";
+  width:34px;
+  height:3px;
+  border-radius:99px;
+  background:#f28a18;
+}
+.auth-card{
+  padding:44px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:24px;
+  background:rgba(255,255,255,.98);
+  box-shadow:0 38px 90px rgba(0,0,0,.32);
+  animation:authCardEnter .55s cubic-bezier(.22,.8,.22,1) both;
+}
+.auth-card:before{
+  height:5px;
+  background:linear-gradient(90deg,#f28a18,#087f5b)!important;
+}
+.auth-card-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:28px;
+}
+.auth-card-mark{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  border-radius:14px;
+  background:#087f5b;
+  color:#fff;
+  font:800 24px/1 Georgia,"Times New Roman",serif;
+  box-shadow:0 10px 24px rgba(8,127,91,.24);
+}
+.auth-security{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#087f5b;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.auth-security:before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#f28a18;
+  box-shadow:0 0 0 4px rgba(242,138,24,.14);
+}
+.auth-kicker,.auth-eyebrow{color:#f28a18!important;font-size:11px}
+.auth-card h2{color:#087f5b!important;font-size:34px}
+.auth-card .auth-description{color:#55736b!important;font-size:14px;line-height:1.65}
+.auth-card form{gap:10px;margin-top:26px}
+.auth-card label{color:#087f5b!important;font-size:13px}
+.auth-card input{
+  min-height:54px;
+  padding:12px 15px;
+  border:1px solid #b7d5ca;
+  border-radius:12px;
+  background:#f8fcfa;
+  color:#087f5b;
+  font-size:15px;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.auth-card input:hover{background:#fff;border-color:#087f5b}
+.auth-card input:focus{
+  border-color:#f28a18!important;
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(242,138,24,.14)!important;
+}
+.auth-card .b.p{
+  min-height:54px;
+  margin-top:16px;
+  border-radius:12px;
+  background:linear-gradient(105deg,#f28a18,#e87800)!important;
+  box-shadow:0 12px 26px rgba(242,138,24,.28)!important;
+  font-size:14px;
+  letter-spacing:.02em;
+}
+.auth-card .b.p:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 34px rgba(242,138,24,.34)!important;
+}
+.auth-switch{color:#087f5b!important;border-top-color:#dcebe6!important}
+.auth-switch:hover{color:#f28a18!important;text-decoration:none}
+.auth-error{font-size:13px}
+@keyframes authCardEnter{
+  from{opacity:0;transform:translateY(18px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+@media(max-width:900px){
+  .auth-layout{grid-template-columns:1fr;gap:0}
+  .auth-visual{display:none}
+  .auth-card{margin:auto}
+}
+@media(max-width:600px){
+  .auth-screen{padding:18px}
+  .auth-card{padding:32px 24px;border-radius:20px}
+  .auth-card h2{font-size:29px}
 }
 </style>
 </head>
@@ -1125,8 +1421,20 @@ const attention=[
 ...pendingLeaves.slice(0,4).map(l=>attentionItem('RH','Congé à valider',nm('employees',l.empId)+' · '+dateFR(l.start),'warning',`A.openEntity('leaves','${l.id}')`)),
 ...al.slice(0,4).map(p=>attentionItem('↓','Stock faible : '+p.name,p.stock+' en stock · seuil '+p.min,'warning',`A.openEntity('products','${p.id}')`))
 ];
+const quickActions=`<section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">ACCÈS RAPIDE</span><h2>Actions utiles</h2></div></div><div class="quick-actions">
+<button type="button" class="quick-action" onclick="A.quickAdd()"><i aria-hidden="true">+</i><span><b>Ajouter</b><small>Créer un nouvel élément</small></span></button>
+<button type="button" class="quick-action" onclick="A.globalSearch()"><i aria-hidden="true">⌕</i><span><b>Rechercher</b><small>Trouver une fiche rapidement</small></span></button>
+<button type="button" class="quick-action" onclick="A.backup()"><i aria-hidden="true">↓</i><span><b>Sauvegarder</b><small>Télécharger les données</small></span></button>
+<button type="button" class="quick-action" onclick="A.printChooser()"><i aria-hidden="true">▤</i><span><b>Imprimer</b><small>Choisir une rubrique</small></span></button>
+</div></section>`;
+const operationalStatus=`<div class="operations-status">
+<div class="operation-status"><i aria-hidden="true"></i><span><b>${openInvoices.length} facture(s) ouverte(s)</b><small>Suivi des encaissements</small></span></div>
+<div class="operation-status"><i aria-hidden="true"></i><span><b>${al.length} alerte(s) de stock</b><small>Produits à surveiller</small></span></div>
+<div class="operation-status"><i aria-hidden="true"></i><span><b>${pendingLeaves.length} congé(s) en attente</b><small>Demandes à valider</small></span></div>
+</div>`;
 return `<div class="dashboard-kpis primary-kpis">${dashKpi('CA encaissé',money(inc),'Toutes les écritures','¤','blue',"A.goDash('acc')")}${dashKpi('En attente',money(pend),openInvoices.length+' facture(s) ouverte(s)','↗','warning',"A.goDash('billing')")}${dashKpi('Dépenses',money(exp),ent.filter(e=>e.cat!=='recette'&&e.sens==='débit').length+' écritures','−','danger',"A.goDash('acc')")}${dashKpi('Résultat net',money(net),'Recettes moins dépenses','∑',net<0?'danger':'green',"A.goDash('acc')")}${dashKpi('Marge',(inc?Math.round(net/inc*100):0)+' %','Sur le chiffre encaissé','%','purple',"A.goDash('acc')")}</div>
 <div class="dashboard-kpis secondary-kpis">${dashKpi('Clients',cs.filter(c=>c.type==='client').length,'Contacts actifs','C','neutral',"A.goDash('crm','f1','client')")}${dashKpi('Prospects',cs.filter(c=>c.type==='prospect').length,'À convertir','P','neutral',"A.goDash('crm','f1','prospect')")}${dashKpi('Factures en retard',lateInvoices.length,'À relancer','!','danger',"A.goDash('billing')")}${dashKpi('Stock à surveiller',al.length,'Produits sous le seuil','↓','warning',"A.goDash('stock')")}${dashKpi('Employés actifs',getAll('employees').filter(e=>e.status==='actif').length,'Équipe','RH','neutral',"A.goDash('hr')")}${dashKpi('Projets en cours',getAll('projects').filter(p=>p.status==='en cours').length,'En activité','◆','neutral',"A.goDash('projects')")}</div>
+${operationalStatus}${quickActions}
 <section class="card dashboard-attention"><div class="dashboard-section-head"><div><span class="dashboard-eyebrow">PRIORITÉS</span><h2>À traiter</h2></div><span class="attention-count${attention.length?' has-alert':''}">${attention.length}</span></div>${attention.length?`<div class="attention-list">${attention.join('')}</div>`:'<p class="empty-attention">Tout est à jour. Aucune action urgente.</p>'}</section>
 <div class="dashboard-grid"><section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">TENDANCE</span><h2>Chiffre d’affaires encaissé</h2></div><button type="button" class="panel-link" onclick="A.goDash('acc')">Ouvrir →</button></div>${monthlyChart}</section>
 <section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">DÉPENSES</span><h2>Répartition par catégorie</h2></div><button type="button" class="panel-link" onclick="A.goDash('acc')">Ouvrir →</button></div><div class="expense-bars">${dashboardBars(Object.entries(cats))}</div></section>
@@ -1297,7 +1605,7 @@ authScreenMode=mode;
 const screen=$('#auth-screen');if(!screen)return;
 $('#app-shell').hidden=true;screen.hidden=false;
 const registering=mode==='register';
-screen.innerHTML=`<div class="auth-card"><div class="auth-brand"><div class="brand-wordmark">WestPort Transit</div><div><span class="auth-kicker">GESTION DU TRANSIT</span><h1>WestPort</h1><p>Pilotez vos opérations portuaires.</p></div></div><div class="auth-intro"><span class="auth-eyebrow">${registering?'NOUVEAU COMPTE':'ESPACE MEMBRE'}</span><h2>${registering?'Créer le compte admin':'Bon retour'}</h2><p class="auth-description">${registering?'Créez le compte admin et l’espace de votre entreprise sans validation par e-mail.':'Connectez-vous avec les identifiants fournis par l’admin de votre entreprise.'}</p></div><form id="auth-form">${registering?'<label for="auth-company-name">Nom de l’entreprise</label><input id="auth-company-name" name="companyName" maxlength="120" autocomplete="organization" value="TRANSIT" required>':''}<label for="auth-email">Adresse e-mail individuelle</label><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.com" required><label for="auth-password">Mot de passe</label><input id="auth-password" name="password" type="password" autocomplete="${registering?'new-password':'current-password'}" placeholder="8 caractères minimum" minlength="8" required>${registering?'<small class="auth-hint">Désactivez « Confirm email » dans Supabase Auth pour éviter l’envoi d’un e-mail. Les comptes collaborateurs sont créés directement.</small>':''}<button class="b p" type="submit">${registering?'Créer le compte admin':'Se connecter'}</button></form><p id="auth-message" class="auth-error" role="alert"></p><button class="auth-switch" id="auth-switch" type="button">${registering?'Déjà un compte ? Se connecter':'Créer le compte de l’admin'}</button></div>`;
+screen.innerHTML=`<div class="auth-layout"><section class="auth-visual" aria-label="WestPort Transit"><div class="auth-symbol" aria-hidden="true"><span>W</span></div><h1>WESTPORT</h1><p>Votre espace de gestion du transit, de la douane et de la logistique internationale. Pilotez vos opérations avec précision, sécurité et visibilité.</p><div class="auth-visual-caption">Plateforme professionnelle · Accès sécurisé</div></section><div class="auth-card"><div class="auth-card-header"><div class="auth-card-mark" aria-hidden="true">W</div><span class="auth-security">Accès sécurisé</span></div><div class="auth-intro"><span class="auth-eyebrow">${registering?'NOUVEAU COMPTE':'ESPACE MEMBRE'}</span><h2>${registering?'Créer votre espace':'Bienvenue chez WestPort'}</h2><p class="auth-description">${registering?'Créez le compte admin et l’espace de votre entreprise.':'Utilisez vos accès individuels transmis par votre administrateur.'}</p></div><form id="auth-form">${registering?'<label for="auth-company-name">Nom de l’entreprise</label><input id="auth-company-name" name="companyName" maxlength="120" autocomplete="organization" value="TRANSIT" required>':''}<label for="auth-email">Identifiant individuel *</label><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.com" required><label for="auth-password">Mot de passe *</label><input id="auth-password" name="password" type="password" autocomplete="${registering?'new-password':'current-password'}" placeholder="8 caractères minimum" minlength="8" required>${registering?'<small class="auth-hint">Désactivez « Confirm email » dans Supabase Auth pour éviter l’envoi d’un e-mail. Les comptes collaborateurs sont créés directement.</small>':''}<button class="b p" type="submit">${registering?'Créer le compte admin':'Entrer dans l’espace'}</button></form><p id="auth-message" class="auth-error" role="alert"></p><button class="auth-switch" id="auth-switch" type="button">${registering?'Déjà un compte ? Se connecter':'Créer le compte de l’admin'}</button></div></div>`;
 const form=$('#auth-form'),messageNode=$('#auth-message');
 if(message)messageNode.textContent=message;
 $('#auth-switch').addEventListener('click',()=>renderAuth(registering?'login':'register'));
@@ -1430,6 +1738,7 @@ if(currentRoute==='admin'&&membershipRole!=='admin')currentRoute='dashboard';
 const q=document.activeElement&&document.activeElement.id==='q',pos=q?document.activeElement.selectionStart:0;
 closeModal();syncInvoices();
 const page=$('#page-content');page.classList.remove('page-enter');page.innerHTML=RENDER[currentRoute]();requestAnimationFrame(()=>page.classList.add('page-enter'));
+page.classList.toggle('dashboard-page',currentRoute==='dashboard');
 if(currentRoute==='admin'&&membershipRole==='admin'){A.bindAdmin();A.loadMembers()}
 if(currentRoute==='account')A.bindAccount();
 if(currentRoute==='chat'){db.meta.seenChat=Date.now();save()}
