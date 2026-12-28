@@ -306,6 +306,21 @@ body{background-image:linear-gradient(135deg,rgba(24,89,106,.025),transparent 45
 .attention-arrow{color:var(--mu);font-size:17px;font-style:normal}
 .empty-attention{margin:0;padding:8px 0;color:var(--gr);font-size:12px}
 .dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.inline-status{
+  min-width:112px;
+  min-height:30px;
+  padding:4px 26px 4px 9px;
+  border:1px solid #087f5b;
+  border-radius:6px;
+  background:#fff;
+  color:#087f5b;
+  font-weight:650;
+  cursor:pointer;
+}
+.inline-status:hover,.inline-status:focus{
+  border-color:#f28a18;
+  box-shadow:0 0 0 3px rgba(242,138,24,.12);
+}
 .dashboard-panel{min-width:0;padding:13px 15px}
 .panel-heading{margin-bottom:8px}
 .panel-link{display:inline-flex;align-items:center;gap:6px;flex:none;padding:4px 7px;border:1px solid var(--bd);border-radius:3px;background:var(--s2);color:var(--ac);font:600 10px "Segoe UI",Tahoma,sans-serif;cursor:pointer}
@@ -726,6 +741,48 @@ input,select,textarea,.b{font-size:16px}
   background:#f28a18;
   box-shadow:0 0 0 4px rgba(242,138,24,.14);
 }
+.auth-company-context{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin:10px 0 0;
+  padding:7px 10px;
+  border:1px solid #bcd6cb;
+  border-radius:8px;
+  background:#eef8f3;
+  color:#087f5b;
+  font-size:12px;
+  font-weight:650;
+}
+.auth-company-context:before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#f28a18;
+}
+.auth-company-change{
+  display:block;
+  margin:10px auto 0;
+  padding:4px 8px;
+  border:0;
+  background:transparent;
+  color:#087f5b;
+  font:inherit;
+  font-size:12px;
+  font-weight:650;
+  cursor:pointer;
+}
+.auth-company-change:hover{
+  color:#d86f00;
+  text-decoration:underline;
+}
+.auth-create-admin{
+  margin-top:22px!important;
+  padding:15px 0 0!important;
+  border-top:1px solid #dcebe6!important;
+  text-align:center;
+}
 .auth-kicker,.auth-eyebrow{color:#f28a18!important;font-size:11px}
 .auth-card h2{color:#087f5b!important;font-size:34px}
 .auth-card .auth-description{color:#55736b!important;font-size:14px;line-height:1.65}
@@ -742,6 +799,63 @@ input,select,textarea,.b{font-size:16px}
   transition:border-color .18s,box-shadow .18s,background .18s;
 }
 .auth-card input:hover{background:#fff;border-color:#087f5b}
+.auth-logo-field{
+  display:grid;
+  grid-template-columns:78px 1fr;
+  align-items:center;
+  gap:14px;
+  margin:8px 0 4px;
+  padding:12px;
+  border:1px dashed #a9cbbb;
+  border-radius:12px;
+  background:#f8fcfa;
+}
+.auth-logo-preview{
+  width:78px;
+  height:78px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid #bcd6cb;
+  border-radius:12px;
+  background:#fff;
+  color:#087f5b;
+  font:800 28px/1 Georgia,"Times New Roman",serif;
+}
+.auth-logo-preview img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.auth-logo-field input{
+  min-height:38px;
+  padding:7px;
+  font-size:12px;
+}
+.auth-logo-field small{
+  display:block;
+  margin-top:5px;
+  color:#667a74;
+  font-size:10px;
+}
+.company-logo-preview{
+  width:86px;
+  height:86px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  margin-bottom:12px;
+  border:1px solid #bcd6cb;
+  border-radius:14px;
+  background:#fff;
+  color:#087f5b;
+  font:800 30px/1 Georgia,"Times New Roman",serif;
+}
+.company-logo-preview img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
 .auth-card input:focus{
   border-color:#f28a18!important;
   background:#fff;
@@ -777,6 +891,482 @@ input,select,textarea,.b{font-size:16px}
   .auth-card{padding:32px 24px;border-radius:20px}
   .auth-card h2{font-size:29px}
 }
+
+/* Amélioration graphique globale */
+:root{
+  --orange:#f28a18;
+  --green:#087f5b;
+  --green-dark:#045c45;
+  --green-soft:#eef8f3;
+  --white:#fff;
+  --ink:#163c32;
+  --muted:#667a74;
+  --line:#d8e6e0;
+  --shadow-soft:0 8px 24px rgba(7,74,56,.08);
+  --shadow-hover:0 16px 38px rgba(7,74,56,.14);
+}
+*{scrollbar-width:thin;scrollbar-color:#087f5b #eef8f3}
+html{background:#f4f7f5}
+body{
+  background:#f4f7f5;
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 95% 5%,rgba(242,138,24,.08),transparent 26%),
+    radial-gradient(circle at 5% 95%,rgba(8,127,91,.07),transparent 30%);
+}
+:focus-visible{outline:3px solid rgba(242,138,24,.48)!important;outline-offset:2px}
+.app-shell{background:transparent}
+.module-nav{
+  min-height:56px;
+  align-items:center;
+  gap:3px;
+  padding:7px 14px!important;
+  background:linear-gradient(90deg,#087f5b,#066c4d)!important;
+  border-bottom:0!important;
+  box-shadow:0 5px 18px rgba(5,79,59,.18);
+}
+.module-logo{
+  width:44px;
+  height:42px;
+  margin-right:8px;
+  border-right:1px solid rgba(255,255,255,.22)!important;
+}
+.module-logo .transit-wordmark{
+  border-color:#fff!important;
+}
+.module-logo .transit-wordmark:before{
+  border-color:#fff!important;
+}
+.module-nav .nv{
+  min-height:40px;
+  padding:9px 13px!important;
+  border:1px solid transparent!important;
+  border-radius:9px!important;
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:550;
+  transition:background .18s,color .18s,transform .18s;
+}
+.module-nav .nv:hover{
+  background:rgba(255,255,255,.13)!important;
+  transform:translateY(-1px);
+}
+.module-nav .nv.on{
+  background:#fff!important;
+  border-color:#fff!important;
+  color:#087f5b!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.14)!important;
+}
+.module-nav .nv.on:after{
+  display:none!important;
+}
+.module-nav .nv.on i{
+  color:#087f5b!important;
+}
+.module-nav .nv i{
+  color:#fff!important;
+}
+.module-nav .bdg{
+  background:#f28a18!important;
+  color:#fff!important;
+  box-shadow:0 2px 8px rgba(242,138,24,.28);
+}
+.app-topbar{
+  min-height:68px!important;
+  margin:0 -26px 24px!important;
+  padding:14px 26px!important;
+  background:rgba(255,255,255,.92)!important;
+  border-bottom:1px solid var(--line)!important;
+  box-shadow:0 4px 18px rgba(7,74,56,.05);
+  backdrop-filter:blur(12px);
+}
+.topbar-crumb{
+  color:#6c7f79!important;
+  font-size:12px!important;
+}
+.topbar-crumb b{
+  color:#087f5b!important;
+  border-left-color:#bcd6cb!important;
+  font-size:21px!important;
+  font-weight:700;
+}
+.save-indicator,.topbar-date{
+  color:#667a74!important;
+  font-size:12px!important;
+}
+.save-dot{
+  background:#f28a18!important;
+  box-shadow:0 0 0 4px rgba(242,138,24,.14)!important;
+}
+main{
+  background:transparent!important;
+  padding:0 26px 34px!important;
+}
+#page-content{
+  width:100%;
+  max-width:none;
+  margin:0 auto;
+}
+.hd{
+  margin:10px 0 18px!important;
+  padding:0 0 12px!important;
+  border-bottom:1px solid var(--line)!important;
+}
+.hd h2{
+  color:#087f5b;
+  font-size:27px!important;
+  letter-spacing:-.03em;
+}
+.hd .mu{
+  color:#667a74;
+  font-size:13px;
+}
+.card{
+  border:1px solid var(--line)!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:var(--shadow-soft)!important;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.card:hover{
+  border-color:#b9d5c9!important;
+  box-shadow:var(--shadow-hover)!important;
+}
+.grid,.dashboard-kpis{
+  gap:12px!important;
+}
+.dashboard-page{
+  width:100%;
+}
+.dashboard-page .primary-kpis{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+.dashboard-page .secondary-kpis{
+  grid-template-columns:repeat(9,minmax(0,1fr))!important;
+}
+.dashboard-page .quick-actions{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+.dashboard-page .operations-status{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+}
+.dashboard-page .operations-status .operation-status{
+  min-width:0;
+}
+.dashboard-page .operations-status .operation-status b,
+.dashboard-page .operations-status .operation-status small{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.dashboard-page .dashboard-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.dashboard-page .dashboard-panel,
+.dashboard-page .dashboard-attention,
+.dashboard-page .quick-action,
+.dashboard-page .operation-status,
+.dashboard-page .dash-kpi{
+  width:100%;
+}
+.dashboard-page .dashboard-panel{
+  min-height:0;
+}
+.dashboard-page .dashboard-rows{
+  width:100%;
+}
+.dashboard-page .dashboard-row{
+  min-height:42px;
+}
+.kpi,.dash-kpi{
+  overflow:hidden;
+  border-radius:14px!important;
+}
+.kpi:after{
+  display:block!important;
+  background:linear-gradient(90deg,#087f5b,#f28a18)!important;
+  opacity:.85;
+}
+.kpi b,.dash-kpi b{
+  color:#087f5b!important;
+}
+.kpi span,.dash-kpi small{
+  color:#667a74!important;
+}
+.dashboard-eyebrow{
+  color:#f28a18!important;
+  font-size:11px!important;
+}
+.dashboard-panel,.dashboard-attention{
+  border-radius:14px!important;
+}
+.dashboard-panel h2,.dashboard-attention h2{
+  color:#087f5b;
+}
+.panel-link{
+  border-radius:8px!important;
+  border-color:#bcd6cb!important;
+  background:#fff!important;
+  color:#087f5b!important;
+  font-size:11px!important;
+  transition:.18s;
+}
+.panel-link:hover{
+  border-color:#f28a18!important;
+  background:#fff8f1!important;
+  color:#d86f00!important;
+}
+.quick-action{
+  border-radius:12px!important;
+  border-color:#d8e6e0!important;
+  background:#fff!important;
+  box-shadow:0 3px 12px rgba(7,74,56,.05);
+}
+.quick-action i{
+  background:#eef8f3!important;
+  color:#087f5b!important;
+}
+.quick-action:hover{
+  border-color:#f28a18!important;
+  box-shadow:0 10px 24px rgba(242,138,24,.12);
+}
+.operations-status{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+.operation-status{
+  border-radius:12px!important;
+  border-color:#d8e6e0!important;
+  background:#fff!important;
+  box-shadow:0 3px 12px rgba(7,74,56,.05);
+}
+.operation-status i{
+  background:#087f5b!important;
+  box-shadow:0 0 0 4px rgba(8,127,91,.12)!important;
+}
+.tw{
+  border:1px solid var(--line)!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 4px 16px rgba(7,74,56,.06);
+}
+table{
+  font-size:13px!important;
+}
+th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  padding:11px 12px!important;
+  background:#087f5b!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.18)!important;
+  font-size:12px!important;
+  font-weight:650;
+}
+td{
+  padding:10px 12px!important;
+  border-color:#e3ede9!important;
+  color:#23483f!important;
+}
+tbody tr:nth-child(even){background:#f7fbf9!important}
+tbody tr:hover{background:#fff8f1!important}
+.sort-head{color:#fff!important}
+.sort-head i{color:rgba(255,255,255,.72)!important}
+.sort-head:hover{color:#fff!important}
+.b,.ic{
+  min-height:34px;
+  padding:7px 12px!important;
+  border:1px solid #b8d4c8!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#087f5b!important;
+  font-size:13px!important;
+  font-weight:600;
+  box-shadow:0 2px 7px rgba(7,74,56,.06);
+  transition:transform .16s,border-color .16s,background .16s,box-shadow .16s;
+}
+.b:hover,.ic:hover{
+  transform:translateY(-1px);
+  border-color:#f28a18!important;
+  background:#fff8f1!important;
+  box-shadow:0 7px 16px rgba(242,138,24,.12);
+}
+.b.p{
+  background:linear-gradient(105deg,#f28a18,#e87800)!important;
+  border-color:#f28a18!important;
+  color:#fff!important;
+  box-shadow:0 8px 18px rgba(242,138,24,.22)!important;
+}
+.b.p:hover{
+  background:linear-gradient(105deg,#ff9b33,#f28a18)!important;
+  border-color:#f28a18!important;
+  color:#fff!important;
+}
+.b.d{
+  color:#b94d00!important;
+  border-color:#f28a18!important;
+}
+input,select,textarea{
+  min-height:38px;
+  border:1px solid #bdd5cc!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  color:#163c32!important;
+  font-size:14px!important;
+  transition:border-color .16s,box-shadow .16s,background .16s;
+}
+input:hover,select:hover,textarea:hover{
+  border-color:#087f5b!important;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none!important;
+  border-color:#f28a18!important;
+  box-shadow:0 0 0 4px rgba(242,138,24,.13)!important;
+}
+.inline-status{
+  min-width:126px;
+  min-height:34px;
+  border-color:#087f5b!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#087f5b!important;
+  font-size:12px!important;
+  font-weight:650;
+}
+.tabs{
+  gap:6px!important;
+  padding-bottom:8px!important;
+  border-bottom:1px solid var(--line)!important;
+}
+.tabs .b{
+  border-radius:8px!important;
+}
+.tabs .b.on{
+  background:#087f5b!important;
+  border-color:#087f5b!important;
+  color:#fff!important;
+}
+.badge{
+  border-radius:99px!important;
+  padding:3px 9px!important;
+  font-size:11px!important;
+  font-weight:650;
+}
+.badge.g{color:#087f5b!important;border-color:#087f5b!important;background:#eef8f3!important}
+.badge.w{color:#d86f00!important;border-color:#f28a18!important;background:#fff8f1!important}
+.badge.r{color:#b94d00!important;border-color:#f28a18!important;background:#fff8f1!important}
+.mb{
+  background:rgba(3,52,40,.68)!important;
+  backdrop-filter:blur(6px);
+}
+.md{
+  border:1px solid #bcd6cb!important;
+  border-radius:18px!important;
+  background:#fff!important;
+  box-shadow:0 28px 70px rgba(3,52,40,.28)!important;
+}
+.mh{
+  padding-bottom:12px!important;
+  border-bottom-color:#d8e6e0!important;
+}
+.toast{
+  border:1px solid #f28a18!important;
+  border-radius:12px!important;
+  background:#087f5b!important;
+  color:#fff!important;
+  box-shadow:0 14px 34px rgba(3,52,40,.24);
+}
+.search-result{
+  border-radius:12px!important;
+}
+.auth-card{
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 38px 90px rgba(0,0,0,.34)!important;
+}
+.auth-card:after{
+  content:"";
+  position:absolute;
+  inset:auto -80px -90px auto;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:rgba(242,138,24,.08);
+  pointer-events:none;
+}
+.auth-card input{
+  border-radius:12px!important;
+}
+.auth-card .b.p{
+  border-radius:12px!important;
+}
+@media(max-width:1000px){
+  .operations-status{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .dashboard-page .secondary-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .dashboard-page .operations-status{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:1001px) and (max-width:1350px){
+  .dashboard-page .secondary-kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .dashboard-page .operations-status{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:800px){
+  .module-nav{
+    min-height:52px;
+    padding:6px 8px!important;
+  }
+  .module-nav .nv{
+    min-height:38px;
+    padding:8px 11px!important;
+    font-size:12px!important;
+  }
+  .app-topbar{
+    margin:0 -14px 18px!important;
+    padding:14px 14px 14px 58px!important;
+  }
+  main{
+    padding:0 14px 24px!important;
+  }
+  .operations-status{grid-template-columns:1fr!important}
+  .dashboard-page .primary-kpis,
+  .dashboard-page .secondary-kpis,
+  .dashboard-page .quick-actions,
+  .dashboard-page .operations-status,
+  .dashboard-page .dashboard-grid{
+    grid-template-columns:1fr!important;
+  }
+  .hd h2{font-size:23px!important}
+  th,td{padding:9px 10px!important}
+}
+@media(max-width:520px){
+  .module-nav .nv{padding:8px 10px!important}
+  .app-topbar{min-height:58px!important}
+  .topbar-crumb b{font-size:18px!important}
+  .topbar-actions{gap:8px!important}
+  .save-indicator{display:none}
+  .quick-actions{grid-template-columns:1fr!important}
+  .dashboard-page .primary-kpis,
+  .dashboard-page .secondary-kpis,
+  .dashboard-page .quick-actions,
+  .dashboard-page .operations-status,
+  .dashboard-page .dashboard-grid{
+    grid-template-columns:1fr!important;
+  }
+  .auth-card{padding:30px 22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -794,16 +1384,18 @@ input,select,textarea,.b{font-size:16px}
 const LEGACY_KEY='nexus_erp_db_v1',THEME_KEY='nexus_erp_theme_v1',VERSION=1;
 const MODULES=[
 {k:'dashboard',l:'Tableau de bord',s:'Vue opérationnelle'},{k:'crm',l:'Clients',s:'Importateurs et partenaires'},
-{k:'billing',l:'Facturation',s:'Dossiers et honoraires'},{k:'stock',l:'Marchandises',s:'Contenants et mouvement'},
+{k:'transit',l:'Dossiers transit',s:'Import et export'},{k:'containers',l:'Conteneurs',s:'Suivi des positions'},
+{k:'customs',l:'Douane',s:'Déclarations et taxes'},{k:'billing',l:'Facturation',s:'Dossiers et honoraires'},
+{k:'stock',l:'Marchandises',s:'Contenants et mouvement'},
 {k:'hr',l:'Équipes',s:'Agents et congés'},{k:'acc',l:'Finance',s:'Encaissements'},
 {k:'projects',l:'Opérations',s:'Dossiers de transit'},{k:'docs',l:'Documents',s:'Pièces douanières'},
 {k:'chat',l:'Communication',s:'Échanges internes'},{k:'account',l:'Mon compte',s:'Identifiants personnels'},
 {k:'admin',l:'Administration',s:'Réglages et gestion'}];
 const STAGES=['nouveau','qualifié','proposition','négociation','gagné','perdu'];
-const COLS=['contacts','quotes','invoices','products','movements','employees','leaves','projects','tasks','docs','messages','entries','logs'];
+const COLS=['contacts','quotes','invoices','products','movements','employees','leaves','projects','tasks','docs','messages','entries','logs','transitFiles','containers','customs'];
 const CURRENCIES=[{code:'XOF',label:'Franc CFA BCEAO (FCFA)'},{code:'XAF',label:'Franc CFA BEAC (FCFA)'},{code:'EUR',label:'Euro (EUR)'},{code:'USD',label:'Dollar américain (USD)'},{code:'GNF',label:'Franc guinéen (GNF)'}];
 const TSTAT=['à faire','en cours','terminé'];
-const LT={clients:'contacts',projets:'projects',factures:'invoices',devis:'quotes',produits:'products',employés:'employees',tâches:'tasks',congés:'leaves',écritures:'entries',mouvements:'movements'};
+const LT={clients:'contacts',projets:'projects',factures:'invoices',devis:'quotes',produits:'products',employés:'employees',tâches:'tasks',congés:'leaves',écritures:'entries',mouvements:'movements',dossiers:'transitFiles',conteneurs:'containers',douane:'customs'};
 const COLOR={payée:'g',actif:'g',gagné:'g',terminé:'g',validé:'g',accepté:'g',ok:'g','en retard':'r',annulée:'r',refusé:'r',rupture:'r',perdu:'r',haute:'r',bas:'w','en attente':'w','partiellement payée':'w',surstock:'w','en pause':'w',moyenne:'w'};
 
 /* ===== UTILITAIRES ===== */
@@ -818,6 +1410,27 @@ const today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
 const dateFR=d=>d?d.split('-').reverse().join('/'):'';
 const clockLabel=()=>new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date());
+const resizeCompanyLogo=file=>new Promise((resolve,reject)=>{
+if(!file)return resolve('');
+if(!['image/png','image/jpeg','image/webp'].includes(file.type))return reject(new Error('Choisissez un logo PNG, JPEG ou WebP.'));
+if(file.size>10*1024*1024)return reject(new Error('Le logo ne doit pas dépasser 10 Mo.'));
+const reader=new FileReader();
+reader.onerror=()=>reject(new Error('Impossible de lire le logo.'));
+reader.onload=()=>{
+const image=new Image();
+image.onerror=()=>reject(new Error('Le fichier choisi n’est pas une image valide.'));
+image.onload=()=>{
+const maxSize=512,scale=Math.min(1,maxSize/Math.max(image.width,image.height)),canvas=document.createElement('canvas');
+canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+const context=canvas.getContext('2d');
+if(!context)return reject(new Error('Impossible de préparer le logo.'));
+context.clearRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);
+resolve(canvas.toDataURL('image/webp',0.82));
+};
+image.src=String(reader.result);
+};
+reader.readAsDataURL(file);
+});
 const debounce=(f,ms=250)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
 const sortBy=(a,k,d=1)=>[...a].sort((x,y)=>(x[k]>y[k]?1:x[k]<y[k]?-1:0)*d);
 const filterBy=(a,fn)=>a.filter(fn);
@@ -857,7 +1470,19 @@ if(persist){db.meta.fontSize=size;save()}
 return true}
 
 /* ===== ETAT ET COUCHE DONNEES (espace d’entreprise partagé via Supabase) ===== */
-let db,currentRoute='dashboard',cloudClient=null,activeUser=null,currentWorkspaceId=null,currentWorkspaceName='',currentWorkspaceCompanyEmail='',membershipRole='member',workspaceLoading=null,workspaceLoadingUserId=null,readyUserId=null,remoteSaveQueue=Promise.resolve(),appReady=false,authFlowPending=false,authScreenMode='login',syncStatus='idle',saveRevision=0,legacyImportAllowed=false;
+let db,currentRoute='dashboard',cloudClient=null,activeUser=null,currentWorkspaceId=null,currentWorkspaceName='',currentWorkspaceCompanyEmail='',currentWorkspaceLogoUrl='',membershipRole='member',workspaceLoading=null,workspaceLoadingUserId=null,readyUserId=null,remoteSaveQueue=Promise.resolve(),appReady=false,authFlowPending=false,authScreenMode='login',syncStatus='idle',saveRevision=0,legacyImportAllowed=false;
+const COMPANY_GATE_KEY='westport_company_gate_v1';
+let companyGateError='';
+const companyGateName=()=>{
+try{return sessionStorage.getItem(COMPANY_GATE_KEY)||''}
+catch(error){return ''}
+};
+const normalizeCompanyName=value=>String(value||'')
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'')
+.replace(/\s+/g,' ')
+.trim()
+.toLocaleLowerCase('fr');
 let messageChannel=null,remoteChatMessageIds=new Set();
 const ui={period:'all',q:'',f1:'',f2:'',tab:'',pid:'',chat:''};
 const emptyDb=()=>{const d={meta:{version:VERSION,saved:null,tenantId:'tenant-local',user:'Moi',seenChat:0,currency:'XOF',fontSize:12,demoCleanupVersion:1}};COLS.forEach(c=>d[c]=[]);return d};
@@ -958,6 +1583,23 @@ function remove(c,id){db[c]=db[c].filter(r=>r.id!==id);save()}
 
 /* ===== SCHEMAS ET VALIDATION ===== */
 const ACT=['actif','archivé'];
+const STATUS_OPTIONS={
+contacts:ACT,
+transitFiles:['en cours','en douane','dédouané','livré','annulé'],
+containers:['en mer','en douane','dédouané','livré','en attente'],
+customs:['en cours','validé','rejeté'],
+invoices:['brouillon','envoyée','partiellement payée','payée','en retard','annulée'],
+quotes:['brouillon','envoyé','accepté','refusé'],
+products:ACT,
+leaves:['en attente','validé','refusé'],
+employees:ACT,
+projects:['planifié','en cours','en pause','terminé','annulé'],
+tasks:TSTAT
+};
+const inlineStatus=(col,id,status,label='')=>{
+const options=STATUS_OPTIONS[col]||[];
+return `<select class="inline-status" aria-label="${esc(label||'Modifier le statut')}" onchange="A.setStatus('${col}','${id}',this.value)">${options.map(option=>`<option value="${option}"${option===status?' selected':''}>${esc(option)}</option>`).join('')}</select>`;
+};
 const SCHEMA={
 contacts:{t:'contact',f:[['name','Nom','text',0,1],['type','Type','select',['client','prospect']],['stage','Étape du pipeline','select',STAGES],['company','Entreprise','text'],['email','Email','email'],['phone','Téléphone','tel'],['address','Adresse','text'],['notes','Notes','textarea'],['status','Statut','select',ACT]]},
 products:{t:'produit',f:[['name','Nom','text',0,1],['sku','Référence (SKU)','text',0,1],['cat','Catégorie','text'],['supplier','Fournisseur','text'],['buy','Prix d\'achat','number',0,1],['sell','Prix de vente','number',0,1],['vat','TVA (%)','number',0,1],['stock','Stock actuel','number',0,1],['min','Seuil d\'alerte','number',0,1],['status','Statut','select',ACT]]},
@@ -967,15 +1609,18 @@ leaves:{t:'congé',f:[['empId','Employé','ref','employees',1],['start','Début'
 projects:{t:'projet',f:[['name','Nom','text',0,1],['clientId','Client','ref','contacts'],['status','Statut','select',['planifié','en cours','en pause','terminé','annulé']],['start','Début','date'],['end','Fin','date'],['budget','Budget','number'],['description','Description','textarea']]},
 tasks:{t:'tâche',f:[['projectId','Projet','ref','projects',1],['title','Titre','text',0,1],['description','Description','textarea'],['due','Échéance','date'],['prio','Priorité','select',['basse','moyenne','haute']],['assignee','Assignée à','ref','employees'],['status','Statut','select',TSTAT]]},
 docs:{t:'document',f:[['name','Nom','text',0,1],['cat','Catégorie','select',['contrat','facture','devis','rapport','autre']],['tag','Tag','text'],['date','Date','date',0,1],['link','Entité liée','link'],['version','Version','number',0,1]]},
-entries:{t:'écriture',f:[['date','Date','date',0,1],['label','Libellé','text',0,1],['cat','Catégorie','select',['recette','achat','salaire','loyer','taxe','autre']],['amount','Montant','number',0,1],['sens','Sens','select',['débit','crédit']],['ref','Référence','text']]}};
-const LBL={contacts:r=>r.name,products:r=>r.name+' ('+r.sku+')',employees:r=>r.name,projects:r=>r.name,invoices:r=>r.number,quotes:r=>r.number,tasks:r=>r.title,leaves:r=>'Congé de '+(getById('employees',r.empId)?.name||'employé'),entries:r=>r.label,movements:r=>nm('products',r.productId)+' · '+r.type};
+entries:{t:'écriture',f:[['date','Date','date',0,1],['label','Libellé','text',0,1],['cat','Catégorie','select',['recette','achat','salaire','loyer','taxe','autre']],['amount','Montant','number',0,1],['sens','Sens','select',['débit','crédit']],['ref','Référence','text']]},
+transitFiles:{t:'dossier transit',f:[['number','N° dossier','text',0,1],['clientId','Client','ref','contacts',1],['bl','N° BL','text',0,1],['vessel','Navire','text'],['port','Port','select',['Port d’Abidjan','Port de San-Pédro','Port de Lomé','Port de Tema']],['status','Statut','select',['en cours','en douane','dédouané','livré','annulé']],['openDate','Date d’ouverture','date',0,1],['arrivalDate','Date d’arrivée prévue','date'],['amount','Montant','number'],['incoterm','Incoterm','select',['CIF','FOB','CFR','EXW','DAP','DDP']],['carrier','Transporteur','text'],['description','Description','textarea']]},
+containers:{t:'conteneur',f:[['number','N° conteneur','text',0,1],['type','Type','select',['20 pieds','40 pieds','40 pieds HC','Reefer 40']],['transitFileId','Dossier','ref','transitFiles'],['weight','Poids','text'],['status','État','select',['en mer','en douane','dédouané','livré','en attente']],['position','Position','text'],['demurrage','Surestaries','number']]},
+customs:{t:'déclaration douanière',f:[['number','N° déclaration','text',0,1],['transitFileId','Dossier','ref','transitFiles',1],['regime','Régime','select',['Import définitif','Export','Transit','Admission temporaire']],['office','Bureau','text'],['duties','Droits','number'],['vat','TVA','number'],['status','Statut','select',['en cours','validé','rejeté']]]}};
+const LBL={contacts:r=>r.name,products:r=>r.name+' ('+r.sku+')',employees:r=>r.name,projects:r=>r.name,invoices:r=>r.number,quotes:r=>r.number,tasks:r=>r.title,leaves:r=>'Congé de '+(getById('employees',r.empId)?.name||'employé'),entries:r=>r.label,movements:r=>nm('products',r.productId)+' · '+r.type,transitFiles:r=>r.number,containers:r=>r.number,customs:r=>r.number};
 const nm=(c,id)=>{const r=getById(c,id);return r?LBL[c](r):'-'};
 const entityLink=(type,id,label)=>id&&getById(type,id)?btn(label||nm(type,id),`A.openEntity('${type}','${id}')`):esc(label||'-');
 const initials=name=>String(name||'?').trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();
 const profileHero=(name,subtitle,details)=>`<div class="profile-hero"><div class="profile-avatar" aria-hidden="true">${esc(initials(name))}</div><div class="profile-identity"><span class="dashboard-eyebrow">FICHE PERSONNE</span><h2>${esc(name)}</h2><p>${esc(subtitle||'')}</p><div>${details}</div></div></div>`;
 const profileField=(label,value,scheme)=>`<div class="profile-field"><span>${esc(label)}</span>${value?scheme?`<a href="${scheme}${esc(value)}">${esc(value)}</a>`:`<b>${esc(value)}</b>`:'<span class="mu">Non renseigné</span>'}</div>`;
 const refOpts=(c,cur)=>getAll(c).filter(r=>r.status!=='archivé'||r.id===cur).map(r=>({id:r.id,l:LBL[c](r)}));
-const ENTITY_LABELS={contacts:'Client',projects:'Projet',invoices:'Facture',quotes:'Devis',products:'Produit',employees:'Employé',tasks:'Tâche',leaves:'Congé',entries:'Écriture',movements:'Mouvement'};
+const ENTITY_LABELS={contacts:'Client',projects:'Projet',invoices:'Facture',quotes:'Devis',products:'Produit',employees:'Employé',tasks:'Tâche',leaves:'Congé',entries:'Écriture',movements:'Mouvement',transitFiles:'Dossier transit',containers:'Conteneur',customs:'Déclaration douanière'};
 const linkOpts=()=>Object.values(LT).flatMap(type=>getAll(type).map(r=>({id:type+':'+r.id,l:ENTITY_LABELS[type]+' : '+LBL[type](r)})));
 const linkName=v=>{if(!v)return'Global';const[c,id]=v.split(':');return nm(c,id)};
 const relatedPanel=(type,id)=>{const key=type+':'+id,docs=getAll('docs').filter(d=>d.link===key),messages=getAll('messages').filter(m=>m.link===key);
@@ -1025,12 +1670,32 @@ const HOOK={
 movements:{pre:d=>{const p=getById('products',d.productId);if(!p)return'Produit introuvable.';if(d.type!=='ajustement'&&d.qty<=0)return'La quantité doit être positive.';if(p.stock+delta(d)<0)return'Stock insuffisant pour ce mouvement.'},
  post:r=>{const p=getById('products',r.productId);p.stock=r2(p.stock+delta(r));save()}},
 tasks:{pre:d=>{const p=getById('projects',d.projectId);if(p&&p.status==='terminé'&&d.status!=='terminé')return'Projet terminé : une nouvelle tâche non terminée n\'est pas autorisée.'}},
-leaves:{pre:(d,id)=>d.status==='validé'?checkLeaveBalance(d,id):null}};
+leaves:{pre:(d,id)=>d.status==='validé'?checkLeaveBalance(d,id):null},
+transitFiles:{
+pre:(d,id)=>getAll('transitFiles').some(r=>r.id!==id&&(String(r.number||'').toLowerCase()===String(d.number||'').toLowerCase()||String(r.bl||'').toLowerCase()===String(d.bl||'').toLowerCase()))?'Ce numéro de dossier ou de BL existe déjà.':null,
+post:r=>{
+const mapped={ 'en douane':'en douane','dédouané':'dédouané','livré':'livré'}[r.status];
+if(mapped)getAll('containers').filter(c=>c.transitFileId===r.id).forEach(c=>c.status=mapped);
+save()}},
+containers:{pre:(d,id)=>getAll('containers').some(r=>r.id!==id&&String(r.number||'').toLowerCase()===String(d.number||'').toLowerCase())?'Ce numéro de conteneur existe déjà.':null},
+customs:{
+pre:(d,id)=>getAll('customs').some(r=>r.id!==id&&String(r.number||'').toLowerCase()===String(d.number||'').toLowerCase())?'Ce numéro de déclaration existe déjà.':null,
+post:r=>{
+if(r.status==='validé'||r.status==='rejeté'){
+const file=getById('transitFiles',r.transitFileId);
+if(file){
+file.status=r.status==='validé'?'dédouané':'en douane';
+getAll('containers').filter(c=>c.transitFileId===file.id).forEach(c=>c.status=file.status);
+}
+}
+save();
+}}};
 const RM={
-contacts:r=>getAll('invoices').some(i=>i.contactId===r.id&&i.status!=='annulée')?'Suppression impossible : factures actives. Archivez le contact.':null,
+contacts:r=>getAll('invoices').some(i=>i.contactId===r.id&&i.status!=='annulée')||getAll('transitFiles').some(f=>f.clientId===r.id)?'Suppression impossible : éléments actifs ou dossiers liés. Archivez le contact.':null,
 products:r=>getAll('movements').some(m=>m.productId===r.id)?'Des mouvements existent : archivez le produit.':null,
 employees:r=>getAll('tasks').some(t=>t.assignee===r.id)||getAll('leaves').some(l=>l.empId===r.id)?'Employé référencé ailleurs : archivez-le.':null,
-entries:r=>r.auto?'Écriture automatique issue d\'une facture : non supprimable.':null};
+entries:r=>r.auto?'Écriture automatique issue d\'une facture : non supprimable.':null,
+transitFiles:r=>getAll('containers').some(c=>c.transitFileId===r.id)||getAll('customs').some(c=>c.transitFileId===r.id)?'Suppression impossible : conteneurs ou déclarations liés.':null};
 function addMove(o){const e=HOOK.movements.pre(o);if(e)return e;HOOK.movements.post(insert('movements',o))}
 
 /* ===== ACTIONS GENERIQUES ===== */
@@ -1104,8 +1769,8 @@ if(membershipRole!=='admin'||!window.confirm('Retirer ce membre de l’entrepris
 try{const{error}=await cloudClient.functions.invoke('manage-member',{body:{action:'remove',memberId}});if(error)throw error;notify('Compte du membre supprimé.');await A.loadMembers()}
 catch(error){notify('Suppression impossible : '+(await functionErrorMessage(error)))}
 };
-A.quickAdd=()=>{if(currentRoute==='admin'){modal('Ajouter un élément',`<p class="mu">Choisissez le type d’élément à créer.</p><div class="admin-actions">${btn('Contact',`A.closeQuickAddAndEdit('contacts')`,'p')}${btn('Produit',`A.closeQuickAddAndEdit('products')`)}${btn('Employé',`A.closeQuickAddAndEdit('employees')`)}${btn('Projet',`A.closeQuickAddAndEdit('projects')`)}${btn('Tâche',`A.closeQuickAddAndEdit('tasks')`)}${btn('Écriture',`A.closeQuickAddAndEdit('entries')`)}${btn('Document',`A.closeQuickAddAndEdit('docs')`)}${btn('Devis',`A.closeQuickAddAndEditDoc('quotes')`)}${btn('Facture',`A.closeQuickAddAndEditDoc('invoices')`)}</div>`,null,true);return}
-if(currentRoute==='crm')return A.edit('contacts');if(currentRoute==='billing')return A.docEdit(ui.tab==='quotes'?'quotes':'invoices');if(currentRoute==='stock')return A.edit(ui.tab==='movements'?'movements':'products');if(currentRoute==='hr')return A.edit(ui.tab==='leaves'?'leaves':'employees');if(currentRoute==='acc')return A.edit('entries');if(currentRoute==='projects')return A.edit((ui.tab||'projects')==='projects'?'projects':'tasks');if(currentRoute==='docs')return A.edit('docs');if(currentRoute==='chat')return $('#mt')&&$('#mt').focus();A.edit('contacts')};
+A.quickAdd=()=>{if(currentRoute==='admin'){modal('Ajouter un élément',`<p class="mu">Choisissez le type d’élément à créer.</p><div class="admin-actions">${btn('Contact',`A.closeQuickAddAndEdit('contacts')`,'p')}${btn('Dossier transit',`A.closeQuickAddAndEdit('transitFiles')`)}${btn('Conteneur',`A.closeQuickAddAndEdit('containers')`)}${btn('Déclaration douane',`A.closeQuickAddAndEdit('customs')`)}${btn('Produit',`A.closeQuickAddAndEdit('products')`)}${btn('Employé',`A.closeQuickAddAndEdit('employees')`)}${btn('Projet',`A.closeQuickAddAndEdit('projects')`)}${btn('Tâche',`A.closeQuickAddAndEdit('tasks')`)}${btn('Écriture',`A.closeQuickAddAndEdit('entries')`)}${btn('Document',`A.closeQuickAddAndEdit('docs')`)}${btn('Devis',`A.closeQuickAddAndEditDoc('quotes')`)}${btn('Facture',`A.closeQuickAddAndEditDoc('invoices')`)}</div>`,null,true);return}
+if(currentRoute==='crm')return A.edit('contacts');if(currentRoute==='transit')return A.edit('transitFiles');if(currentRoute==='containers')return A.edit('containers');if(currentRoute==='customs')return A.edit('customs');if(currentRoute==='billing')return A.docEdit(ui.tab==='quotes'?'quotes':'invoices');if(currentRoute==='stock')return A.edit(ui.tab==='movements'?'movements':'products');if(currentRoute==='hr')return A.edit(ui.tab==='leaves'?'leaves':'employees');if(currentRoute==='acc')return A.edit('entries');if(currentRoute==='projects')return A.edit((ui.tab||'projects')==='projects'?'projects':'tasks');if(currentRoute==='docs')return A.edit('docs');if(currentRoute==='chat')return $('#mt')&&$('#mt').focus();A.edit('contacts')};
 A.closeQuickAddAndEdit=col=>{closeModal();A.edit(col)};
 A.closeQuickAddAndEditDoc=col=>{closeModal();A.docEdit(col)};
 A.refresh=()=>{render();notify('Liste actualisée.')};
@@ -1141,6 +1806,24 @@ const{d,e}=readForm(S.f,form);if(e)return setErr(form,e);
 const h=HOOK[col],x=h&&h.pre&&h.pre(d,id);if(x)return setErr(form,x);
 const row=id?update(col,id,d):insert(col,d);h&&h.post&&h.post(row,!id);closeModal();render()})};
 A.arch=(col,id)=>{update(col,id,{status:'archivé'});render()};
+A.setStatus=(col,id,status)=>{
+const record=getById(col,id);
+if(!record)return notify('Élément introuvable.');
+const options=STATUS_OPTIONS[col]||[];
+if(!options.includes(status))return notify('Statut non reconnu.');
+if(col==='leaves')return A.leave(id,status);
+if(col==='tasks')return A.setTask(id,status);
+if(col==='invoices'){
+record.status=status;
+record.manualStatus=true;
+save();render();notify('Statut mis à jour.');
+return;
+}
+const updated=update(col,id,{status});
+const hook=HOOK[col];
+if(hook&&hook.post)hook.post(updated);
+render();notify('Statut mis à jour.');
+};
 A.del=(col,id)=>{const r=getById(col,id),m=RM[col]&&RM[col](r);if(m)return notify(m);
 ask('Supprimer définitivement cet élément ?',()=>{if(col==='projects')db.tasks=db.tasks.filter(t=>t.projectId!==id);remove(col,id);render()})};
 A.goHRLeaves=()=>{currentRoute='hr';Object.assign(ui,{q:'',f1:'',f2:'',tab:'leaves',pid:''});render()};
@@ -1163,12 +1846,15 @@ const all=[
 ...getAll('tasks').map(r=>item('tasks',r,r.title,nm('projects',r.projectId)+' · '+r.status,[r.description,nm('employees',r.assignee),r.prio])),
 ...getAll('docs').map(r=>item('docs',r,r.name,r.cat+' · '+linkName(r.link),[r.tag])),
 ...getAll('messages').map(r=>item('messages',r,r.text.slice(0,80),r.author+' · '+linkName(r.link),[r.text])),
+...getAll('transitFiles').map(r=>item('transitFiles',r,r.number,nm('contacts',r.clientId)+' · '+r.status,[r.bl,r.vessel,r.port,r.carrier])),
+...getAll('containers').map(r=>item('containers',r,r.number,nm('transitFiles',r.transitFileId)+' · '+r.status,[r.type,r.position,r.weight])),
+...getAll('customs').map(r=>item('customs',r,r.number,nm('transitFiles',r.transitFileId)+' · '+r.status,[r.regime,r.office])),
 ];
 A.searchResults=all.filter(r=>r.text.toLowerCase().includes(q)).slice(0,30);
 results.innerHTML=A.searchResults.length?A.searchResults.map((r,i)=>`<button type="button" class="card search-result" onclick="A.openSearchResult(${i})"><b>${esc(r.title)}</b><span>${esc(r.detail)} · ${esc(ENTITY_LABELS[r.type]||r.type)}</span></button>`).join(''):'<p class="mu">Aucun résultat.</p>'};
 input.addEventListener('input',update);input.focus();update()};
 A.openSearchResult=index=>{const r=A.searchResults[index];if(r)A.openEntity(r.type,r.id)};
-A.openEntity=(type,id)=>{const routes={contacts:'crm',invoices:'billing',quotes:'billing',products:'stock',movements:'stock',employees:'hr',leaves:'hr',entries:'acc',projects:'projects',tasks:'projects',docs:'docs',messages:'chat'};
+A.openEntity=(type,id)=>{const routes={contacts:'crm',invoices:'billing',quotes:'billing',products:'stock',movements:'stock',employees:'hr',leaves:'hr',entries:'acc',projects:'projects',tasks:'projects',docs:'docs',messages:'chat',transitFiles:'transit',containers:'containers',customs:'customs'};
 const record=getById(type,id);if(!record)return notify('Élément introuvable.');
 if(!routes[type])return notify('Module associé introuvable.');
 currentRoute=routes[type];Object.assign(ui,{q:'',f1:'',f2:'',tab:type==='quotes'?'quotes':type==='tasks'?'list':type==='movements'?'movements':type==='employees'?'employees':type==='leaves'?'leaves':'',pid:'',chat:''});render();
@@ -1179,10 +1865,12 @@ else if(type==='quotes')A.quote(id);
 else if(type==='leaves')A.leaveInfo(id);
 else if(type==='messages')A.message(id);
 else if(type==='projects')A.project(id);
+else if(type==='transitFiles')A.transitFile(id);
+else if(type==='containers'||type==='customs')A.edit(type,id);
 else if(type==='products')A.product(id);
 else if(type==='employees')A.employee(id);
 else if(type==='tasks')A.task(id);
-else{ui.q=type==='tasks'?record.title:type==='movements'?(record.reason||nm('products',record.productId)):type==='entries'?record.label:type==='docs'?record.name:record.name||'';render()}};
+else{ui.q=type==='tasks'?record.title:type==='movements'?(record.reason||nm('products',record.productId)):type==='entries'?record.label:type==='docs'?record.name:type==='transitFiles'?record.number:type==='containers'?record.number:type==='customs'?record.number:record.name||'';render()}};
 A.message=id=>{const m=getById('messages',id);if(!m)return notify('Message introuvable.');
 modal('Message de '+m.author,`<p class="mu">${new Date(m.ts).toLocaleString('fr-FR')}${m.link?' · '+esc(linkName(m.link)):''}</p><p>${esc(m.text)}</p>${m.link?`<div class="ra">${btn('Ouvrir l’élément lié',`A.openEntity('${m.link.split(':')[0]}','${m.link.split(':')[1]}')`)}</div>`:''}`,null,true)};
 A.quote=id=>{const q=getById('quotes',id);if(!q)return notify('Devis introuvable.');
@@ -1193,6 +1881,11 @@ A.project=id=>{const p=getById('projects',id);if(!p)return notify('Projet introu
 const tasks=getAll('tasks').filter(t=>t.projectId===id);
 modal(p.name,`<p>Client : ${entityLink('contacts',p.clientId)} · ${badge(p.status)}</p><p>Budget : ${money(p.budget)} · Progression : ${prog(p)} %</p><p>${esc(p.description||'')}</p><h4>Tâches</h4>${table([['Tâche',t=>esc(t.title)],['Assignée à',t=>entityLink('employees',t.assignee)],['Échéance',t=>dateFR(t.due)],['Statut',t=>badge(t.status)]],tasks,t=>btn('Ouvrir',`A.openEntity('tasks','${t.id}')`))}<div class="ra">${btn('Ouvrir les tâches du projet',`A.projectTasks('${id}')`)}</div>${relatedPanel('projects',id)}`,null,true)};
 A.projectTasks=id=>{A.goDash('projects','tab','list');ui.pid=id;render()};
+A.transitFile=id=>{
+const f=getById('transitFiles',id);if(!f)return notify('Dossier transit introuvable.');
+const containers=getAll('containers').filter(c=>c.transitFileId===id);
+const declarations=getAll('customs').filter(c=>c.transitFileId===id);
+modal('Dossier '+f.number,`<p>Client : ${entityLink('contacts',f.clientId)} · ${badge(f.status)}</p><p>N° BL : ${esc(f.bl)} · Navire : ${esc(f.vessel||'-')} · Port : ${esc(f.port||'-')}</p><p>Ouverture : ${dateFR(f.openDate)} · Arrivée prévue : ${dateFR(f.arrivalDate)} · Montant : ${money(f.amount)}</p><p>Incoterm : ${esc(f.incoterm||'-')} · Transporteur : ${esc(f.carrier||'-')}</p>${f.description?`<p>${esc(f.description)}</p>`:''}<h4>Conteneurs (${containers.length})</h4>${table([['N° conteneur',c=>esc(c.number)],['Type',c=>esc(c.type)],['État',c=>badge(c.status)],['Position',c=>esc(c.position||'-')]],containers,c=>btn('Ouvrir',`A.openEntity('containers','${c.id}')`))}<h4>Déclarations douanières (${declarations.length})</h4>${table([['N° déclaration',c=>esc(c.number)],['Régime',c=>esc(c.regime)],['Droits',c=>money(c.duties)],['Statut',c=>badge(c.status)]],declarations,c=>btn('Ouvrir',`A.openEntity('customs','${c.id}')`))}<div class="ra">${btn('Modifier le dossier',`A.edit('transitFiles','${id}')`)}${btn('Ajouter un conteneur',`A.edit('containers',null,{transitFileId:'${id}'})`)}${btn('Ajouter une déclaration',`A.edit('customs',null,{transitFileId:'${id}'})`,'p')}</div>`,null,true)};
 A.product=id=>{const p=getById('products',id);if(!p)return notify('Produit introuvable.');
 const movements=sortBy(getAll('movements').filter(m=>m.productId===id),'date',-1);
 modal(p.name,`<p>Référence : ${esc(p.sku)} · ${badge(stockState(p))}</p><p>Stock : <b>${p.stock}</b> · Seuil d’alerte : ${p.min}</p><p>Prix d’achat : ${money(p.buy)} · Prix de vente : ${money(p.sell)}</p><div class="ra">${btn('Nouveau mouvement',`A.edit('movements',null,{productId:'${id}'})`)}${btn('Voir le module Stock',`A.goDash('stock','tab','products')`)}</div><h4>Historique des mouvements</h4>${table([['Date',m=>dateFR(m.date)],['Type',m=>esc(m.type)],['Quantité',m=>m.qty],['Motif',m=>esc(m.reason)]],movements)}${relatedPanel('products',id)}`,null,true)};
@@ -1216,7 +1909,7 @@ ask('Importer les données de cette application dans votre compte ? Les données
 try{
 const raw=localStorage.getItem(LEGACY_KEY);if(!raw)throw new Error('Aucune ancienne base locale trouvée.');
 const payload=JSON.parse(raw);
-if(!payload||typeof payload!=='object'||COLS.some(col=>!Array.isArray(payload[col])||payload[col].some(record=>!record||typeof record!=='object'||typeof record.id!=='string')))throw new Error('La base locale est incomplète ou invalide.');
+if(!payload||typeof payload!=='object'||COLS.some(col=>payload[col]!==undefined&&(!Array.isArray(payload[col])||payload[col].some(record=>!record||typeof record!=='object'||typeof record.id!=='string'))))throw new Error('La base locale est incomplète ou invalide.');
 db=migrate(payload);db.meta.tenantId=currentWorkspaceId;db.meta.user=activeUser.email||'Utilisateur';db.meta.workspaceName=currentWorkspaceName;db.meta.legacyImportAvailable=false;
 COLS.forEach(col=>db[col].forEach(record=>{record.tenantId=currentWorkspaceId}));
 legacyImportAllowed=false;appCurrency=db.meta.currency;save();render();notify('Anciennes données importées dans votre espace Supabase.');
@@ -1229,8 +1922,8 @@ const file=input.files&&input.files[0];input.remove();if(!file)return;
 const reader=new FileReader();reader.onerror=()=>notify('Impossible de lire ce fichier de sauvegarde.');
 reader.onload=()=>{try{const payload=JSON.parse(String(reader.result));
 if(!payload||payload.format!=='nexus-erp-backup'||payload.version!==VERSION||!payload.db||!payload.db.meta||typeof payload.db.meta.tenantId!=='string')throw new Error('Format ou version de sauvegarde non reconnu.');
-for(const col of COLS){if(!Array.isArray(payload.db[col]))throw new Error('Sauvegarde incomplète : '+col+' est absent.');
-if(payload.db[col].some(r=>!r||typeof r.id!=='string'||!/^[a-z0-9]+$/i.test(r.id)||typeof r.tenantId!=='string'))throw new Error('Données invalides dans la section '+col+'.')}
+for(const col of COLS){if(payload.db[col]!==undefined&&!Array.isArray(payload.db[col]))throw new Error('Sauvegarde invalide : '+col+'.');
+if(Array.isArray(payload.db[col])&&payload.db[col].some(r=>!r||typeof r.id!=='string'||!/^[a-z0-9]+$/i.test(r.id)||typeof r.tenantId!=='string'))throw new Error('Données invalides dans la section '+col+'.')}
 ask('Restaurer cette sauvegarde ? Les données actuelles de toute l’entreprise seront remplacées.',()=>{db=migrate(payload.db);db.meta.tenantId=currentWorkspaceId;db.meta.user=activeUser.email||'Utilisateur';db.meta.workspaceName=currentWorkspaceName;db.meta.legacyImportAvailable=false;COLS.forEach(col=>db[col].forEach(record=>{record.tenantId=currentWorkspaceId}));legacyImportAllowed=false;appCurrency=db.meta.currency;save();render();notify('Sauvegarde restaurée pour toute l’entreprise.')})
 }catch(e){notify('Restauration impossible : '+e.message)}};
 reader.readAsText(file)});
@@ -1242,7 +1935,7 @@ const paid=i=>sum(i.payments,'amount');
 const due=i=>r2(totals(i.lines).ttc-paid(i));
 const totBlock=T=>`<p class="ptotals">HT : ${money(T.ht)} - TVA : ${money(T.tva)} - <b>TTC : ${money(T.ttc)}</b></p>`;
 const linesTbl=ls=>table([['Description',l=>esc(l.d)],['Qté',l=>l.q],['PU HT ('+currencyUnit()+')',l=>money(l.p)],['TVA',l=>l.t+' %'],['Total HT ('+currencyUnit()+')',l=>money(l.q*l.p)]],ls);
-function syncInvoices(){let ch=false;getAll('invoices').forEach(i=>{if(['brouillon','annulée'].includes(i.status))return;
+function syncInvoices(){let ch=false;getAll('invoices').forEach(i=>{if(i.manualStatus||['brouillon','annulée'].includes(i.status))return;
 const s=due(i)<=0.005?'payée':i.due<today()?'en retard':paid(i)>0?'partiellement payée':'envoyée';if(s!==i.status){i.status=s;ch=true}});ch&&save()}
 function nextNo(col,issue){
 const prefix=(col==='invoices'?'FAC':'DEV')+'-'+issue.slice(0,4);
@@ -1291,7 +1984,7 @@ if(e)return notify(e);
 }
 i.stockDone=true;
 }
-i.status='envoyée';i.sentDate=today();i.relances=i.relances||[];syncInvoices();save();closeModal();render();
+i.status='envoyée';i.manualStatus=false;i.sentDate=today();i.relances=i.relances||[];syncInvoices();save();closeModal();render();
 };
 A.relance=id=>{const i=getById('invoices',id);if(!i)return; i.relances=i.relances||[];
 if(i.status==='annulée'||i.status==='payée')return notify('Aucune relance nécessaire pour cette facture.');
@@ -1309,7 +2002,7 @@ if(e)return notify(e);
 }
 i.stockDone=false;
 }
-i.status='annulée';i.cancelledDate=today();save();closeModal();render();
+i.status='annulée';i.manualStatus=false;i.cancelledDate=today();save();closeModal();render();
 });
 A.pay=(id,form)=>{const i=getById('invoices',id),fs=[['amt','Montant','number',0,1],['method','Moyen','select',['virement','CB','espèces']],['pdate','Date','date',0,1]];
 const{d,e}=readForm(fs,form);if(e)return setErr(form,e);
@@ -1317,6 +2010,7 @@ if(d.amt<=0||d.amt>due(i)+0.005)return setErr(form,'Le montant doit être positi
 if(d.pdate<i.issue)return setErr(form,'La date du paiement précède la date d’émission.');
 i.payments=i.payments||[];
 i.payments.push({id:uid(),amount:d.amt,method:d.method,date:d.pdate});
+i.manualStatus=false;
 insert('entries',{date:d.pdate,label:'Paiement facture '+i.number,cat:'recette',amount:d.amt,sens:'crédit',ref:i.number,auto:true,invId:i.id});
 syncInvoices();save();closeModal();render()};
 A.inv=id=>{const i=getById('invoices',id),T=totals(i.lines),open=!['brouillon','annulée','payée'].includes(i.status);
@@ -1395,6 +2089,8 @@ const monthlyChart=`<div class="month-chart" role="group" aria-label="${esc(mont
 return `<button type="button" class="month-column" title="${esc(money(v))}" aria-label="${esc(label+': '+money(v)+' · ouvrir la comptabilité')}" onclick="A.goDash('acc')"><b>${esc(new Intl.NumberFormat('fr-FR',{notation:'compact',maximumFractionDigits:1}).format(v))}</b><i style="height:${Math.max(3,v/maxMonth*100)}%"></i><span>${esc(label.replace('.',''))}</span></button>`}).join('')}</div>`;
 const cats={};ent.filter(e=>e.cat!=='recette'&&e.sens==='débit').forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.amount);
 const al=alerts(),lateTasks=sortBy(getAll('tasks').filter(t=>t.status!=='terminé'&&t.due&&t.due<today()),'due');
+const transitFiles=getAll('transitFiles'),containers=getAll('containers'),customs=getAll('customs');
+const lateTransitFiles=transitFiles.filter(f=>f.arrivalDate&&f.arrivalDate<today()&&!['livré','annulé'].includes(f.status));
 const lateInvoices=inv.filter(i=>i.status==='en retard'),pendingLeaves=getAll('leaves').filter(l=>l.status==='en attente');
 const openInvoices=inv.filter(i=>['envoyée','partiellement payée','en retard'].includes(i.status));
 const nextWeek=addDays(7),upcomingInvoices=inv.filter(i=>['envoyée','partiellement payée'].includes(i.status)&&i.due>=today()&&i.due<=nextWeek);
@@ -1427,19 +2123,67 @@ const quickActions=`<section class="card dashboard-panel"><div class="panel-head
 <button type="button" class="quick-action" onclick="A.backup()"><i aria-hidden="true">↓</i><span><b>Sauvegarder</b><small>Télécharger les données</small></span></button>
 <button type="button" class="quick-action" onclick="A.printChooser()"><i aria-hidden="true">▤</i><span><b>Imprimer</b><small>Choisir une rubrique</small></span></button>
 </div></section>`;
+const recentTransitFiles=sortBy(transitFiles,'openDate',-1).slice(0,5);
+const recentTransitPanel=`<section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">TRANSIT</span><h2>Dossiers récents</h2></div><button type="button" class="panel-link" onclick="A.goDash('transit')">Voir tout →</button></div><div class="dashboard-rows">${recentTransitFiles.length?recentTransitFiles.map(f=>`<button type="button" class="dashboard-row" onclick="A.openEntity('transitFiles','${f.id}')"><span>${esc(f.number)} · ${esc(nm('contacts',f.clientId))}</span><span>${badge(f.status)}<small>${dateFR(f.openDate)}</small></span></button>`).join(''):'<p class="mu">Aucun dossier transit.</p>'}</div></section>`;
 const operationalStatus=`<div class="operations-status">
 <div class="operation-status"><i aria-hidden="true"></i><span><b>${openInvoices.length} facture(s) ouverte(s)</b><small>Suivi des encaissements</small></span></div>
 <div class="operation-status"><i aria-hidden="true"></i><span><b>${al.length} alerte(s) de stock</b><small>Produits à surveiller</small></span></div>
 <div class="operation-status"><i aria-hidden="true"></i><span><b>${pendingLeaves.length} congé(s) en attente</b><small>Demandes à valider</small></span></div>
+<div class="operation-status"><i aria-hidden="true"></i><span><b>${lateTransitFiles.length} dossier(s) en retard</b><small>Dossiers transit à traiter</small></span></div>
+<div class="operation-status"><i aria-hidden="true"></i><span><b>${containers.filter(c=>c.status==='en douane').length} conteneur(s) en douane</b><small>Positions à suivre</small></span></div>
+<div class="operation-status"><i aria-hidden="true"></i><span><b>${customs.filter(c=>c.status==='en cours').length} déclaration(s) en cours</b><small>Dossiers douaniers actifs</small></span></div>
 </div>`;
 return `<div class="dashboard-kpis primary-kpis">${dashKpi('CA encaissé',money(inc),'Toutes les écritures','¤','blue',"A.goDash('acc')")}${dashKpi('En attente',money(pend),openInvoices.length+' facture(s) ouverte(s)','↗','warning',"A.goDash('billing')")}${dashKpi('Dépenses',money(exp),ent.filter(e=>e.cat!=='recette'&&e.sens==='débit').length+' écritures','−','danger',"A.goDash('acc')")}${dashKpi('Résultat net',money(net),'Recettes moins dépenses','∑',net<0?'danger':'green',"A.goDash('acc')")}${dashKpi('Marge',(inc?Math.round(net/inc*100):0)+' %','Sur le chiffre encaissé','%','purple',"A.goDash('acc')")}</div>
-<div class="dashboard-kpis secondary-kpis">${dashKpi('Clients',cs.filter(c=>c.type==='client').length,'Contacts actifs','C','neutral',"A.goDash('crm','f1','client')")}${dashKpi('Prospects',cs.filter(c=>c.type==='prospect').length,'À convertir','P','neutral',"A.goDash('crm','f1','prospect')")}${dashKpi('Factures en retard',lateInvoices.length,'À relancer','!','danger',"A.goDash('billing')")}${dashKpi('Stock à surveiller',al.length,'Produits sous le seuil','↓','warning',"A.goDash('stock')")}${dashKpi('Employés actifs',getAll('employees').filter(e=>e.status==='actif').length,'Équipe','RH','neutral',"A.goDash('hr')")}${dashKpi('Projets en cours',getAll('projects').filter(p=>p.status==='en cours').length,'En activité','◆','neutral',"A.goDash('projects')")}</div>
-${operationalStatus}${quickActions}
+<div class="dashboard-kpis secondary-kpis">${dashKpi('Clients',cs.filter(c=>c.type==='client').length,'Contacts actifs','C','neutral',"A.goDash('crm','f1','client')")}${dashKpi('Prospects',cs.filter(c=>c.type==='prospect').length,'À convertir','P','neutral',"A.goDash('crm','f1','prospect')")}${dashKpi('Factures en retard',lateInvoices.length,'À relancer','!','danger',"A.goDash('billing')")}${dashKpi('Stock à surveiller',al.length,'Produits sous le seuil','↓','warning',"A.goDash('stock')")}${dashKpi('Employés actifs',getAll('employees').filter(e=>e.status==='actif').length,'Équipe','RH','neutral',"A.goDash('hr')")}${dashKpi('Projets en cours',getAll('projects').filter(p=>p.status==='en cours').length,'En activité','◆','neutral',"A.goDash('projects')")}${dashKpi('Dossiers transit',transitFiles.length,'Import et export','DT','neutral',"A.goDash('transit')")}${dashKpi('Conteneurs en mer',containers.filter(c=>c.status==='en mer').length,'Positions actuelles','CT','neutral',"A.goDash('containers')")}${dashKpi('Déclarations douane',customs.length,'Droits et taxes','DC','neutral',"A.goDash('customs')")}</div>
+${operationalStatus}${quickActions}${recentTransitPanel}
 <section class="card dashboard-attention"><div class="dashboard-section-head"><div><span class="dashboard-eyebrow">PRIORITÉS</span><h2>À traiter</h2></div><span class="attention-count${attention.length?' has-alert':''}">${attention.length}</span></div>${attention.length?`<div class="attention-list">${attention.join('')}</div>`:'<p class="empty-attention">Tout est à jour. Aucune action urgente.</p>'}</section>
 <div class="dashboard-grid"><section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">TENDANCE</span><h2>Chiffre d’affaires encaissé</h2></div><button type="button" class="panel-link" onclick="A.goDash('acc')">Ouvrir →</button></div>${monthlyChart}</section>
 <section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">DÉPENSES</span><h2>Répartition par catégorie</h2></div><button type="button" class="panel-link" onclick="A.goDash('acc')">Ouvrir →</button></div><div class="expense-bars">${dashboardBars(Object.entries(cats))}</div></section>
 <section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">INVENTAIRE</span><h2>Alertes de stock</h2></div><button type="button" class="panel-link" onclick="A.goDash('stock')">Ouvrir → <span class="badge${al.length?' w':''}">${al.length}</span></button></div>${al.length?`<div class="dashboard-rows">${al.slice(0,6).map(p=>`<button type="button" class="dashboard-row" onclick="A.openEntity('products','${p.id}')"><span>${esc(p.name)}</span><span>${p.stock} / ${p.min} ${badge(stockState(p))}</span></button>`).join('')}</div>`:'<p class="mu">Aucun produit sous son seuil.</p>'}</section>
 <section class="card dashboard-panel"><div class="panel-heading"><div><span class="dashboard-eyebrow">DERNIÈRES ACTIVITÉS</span><h2>Activité récente</h2></div></div><div class="dashboard-rows">${recentActivity.join('')||'<p class="mu">Aucune activité récente.</p>'}</div></section></div>`}
+
+function renderTransitFiles(){
+const rows=sortBy(getAll('transitFiles').filter(r=>hit(r,['number','bl','vessel','port','carrier'])&&(!ui.f1||r.status===ui.f1)),'openDate',-1);
+return head('Dossiers transit','Gestion des dossiers d’import et d’export',search()+sel('f1',['en cours','en douane','dédouané','livré','annulé'],'Tous les statuts')+btn('Nouveau dossier','A.edit(\'transitFiles\')','p'))+
+table([
+['N° dossier',r=>esc(r.number)],
+['Client',r=>entityLink('contacts',r.clientId)],
+['N° BL',r=>esc(r.bl)],
+['Navire',r=>esc(r.vessel||'-')],
+['Port',r=>esc(r.port||'-')],
+['Statut',r=>`${inlineStatus('transitFiles',r.id,r.status,'Modifier le statut du dossier')}${r.arrivalDate&&r.arrivalDate<today()&&!['livré','annulé'].includes(r.status)?'<span class="badge r">Retard</span>':''}`],
+['Arrivée',r=>dateFR(r.arrivalDate)],
+['Montant',r=>money(r.amount)]
+],rows,r=>crud('transitFiles',r.id));
+}
+
+function renderContainers(){
+const rows=sortBy(getAll('containers').filter(r=>hit(r,['number','type','position','weight'])&&(!ui.f1||r.status===ui.f1)),'number');
+return head('Conteneurs','Suivi des conteneurs, positions et surestaries',search()+sel('f1',['en mer','en douane','dédouané','livré','en attente'],'Tous les états')+btn('Nouveau conteneur','A.edit(\'containers\')','p'))+
+table([
+['N° conteneur',r=>esc(r.number)],
+['Type',r=>esc(r.type)],
+['Dossier',r=>entityLink('transitFiles',r.transitFileId)],
+['Poids',r=>esc(r.weight||'-')],
+['État',r=>inlineStatus('containers',r.id,r.status,'Modifier l’état du conteneur')],
+['Position',r=>esc(r.position||'-')],
+['Surestaries',r=>r.demurrage?money(r.demurrage):'-']
+],rows,r=>crud('containers',r.id));
+}
+
+function renderCustoms(){
+const rows=sortBy(getAll('customs').filter(r=>hit(r,['number','regime','office'])&&(!ui.f1||r.status===ui.f1)),'number');
+return head('Douane','Déclarations, droits et taxes',search()+sel('f1',['en cours','validé','rejeté'],'Tous les statuts')+btn('Nouvelle déclaration','A.edit(\'customs\')','p'))+
+table([
+['N° déclaration',r=>esc(r.number)],
+['Dossier',r=>entityLink('transitFiles',r.transitFileId)],
+['Régime',r=>esc(r.regime)],
+['Bureau',r=>esc(r.office||'-')],
+['Droits',r=>money(r.duties)],
+['TVA',r=>money(r.vat)],
+['Statut',r=>inlineStatus('customs',r.id,r.status,'Modifier le statut de la déclaration')]
+],rows,r=>crud('customs',r.id));
+}
 
 function renderCRM(){
 const all=getAll('contacts'),act=all.filter(c=>c.status==='actif');
@@ -1447,7 +2191,7 @@ const pipe=STAGES.map(s=>`<button type="button" class="card st${ui.f2===s?' on':
 const rows=sortBy(all.filter(c=>hit(c,['name','email','company','phone'])&&(!ui.f1||c.type===ui.f1)&&(!ui.f2||c.stage===ui.f2)&&(ui.tab!=='actif'||c.status==='actif')),'name');
 return head('CRM','Contacts et pipeline commercial',search()+sel('f1',['client','prospect'],'Tous les types')+btn('Nouveau contact','A.edit(\'contacts\')','p'))+
 `<div class="grid">${pipe}</div>`+tabs([['','Tous'],['actif','Actifs seulement']],ui.tab)+
-table([['Nom',c=>entityLink('contacts',c.id,c.name)],['Type',c=>badge(c.type)],['Étape',c=>esc(c.stage)],['Entreprise',c=>esc(c.company)],['Email',c=>esc(c.email)],['Téléphone',c=>esc(c.phone)],['Statut',c=>badge(c.status)]],rows,c=>c.status==='actif'?crudA('contacts',c.id):crud('contacts',c.id))}
+table([['Nom',c=>entityLink('contacts',c.id,c.name)],['Type',c=>badge(c.type)],['Étape',c=>esc(c.stage)],['Entreprise',c=>esc(c.company)],['Email',c=>esc(c.email)],['Téléphone',c=>esc(c.phone)],['Statut',c=>inlineStatus('contacts',c.id,c.status,'Modifier le statut de '+c.name)]],rows,c=>c.status==='actif'?crudA('contacts',c.id):crud('contacts',c.id))}
 A.fiche=id=>{const c=getById('contacts',id);
 const invoices=getAll('invoices').filter(i=>i.contactId===id),quotes=getAll('quotes').filter(q=>q.contactId===id),projects=getAll('projects').filter(p=>p.clientId===id);
 modal(c.name,`${profileHero(c.name,c.company,badge(c.type)+badge(c.stage)+badge(c.status))}
@@ -1465,9 +2209,9 @@ const add=btn(inv?'Nouvelle facture':'Nouveau devis',`A.docEdit('${inv?'invoices
 const t=tabs([['invoices','Factures'],['quotes','Devis']],inv?'invoices':'quotes');
 if(inv){const rows=sortBy(getAll('invoices').filter(i=>nmHit(i)&&(!ui.f1||i.status===ui.f1)),'number',-1);
 return head('Facturation','Factures, paiements et relances',search()+sel('f1',['brouillon','envoyée','partiellement payée','payée','en retard','annulée'],'Tous les statuts')+add)+t+
-table([['N°',i=>esc(i.number)],['Client',i=>entityLink('contacts',i.contactId)],['Émission',i=>dateFR(i.issue)],['Échéance',i=>dateFR(i.due)],['Total TTC',i=>money(totals(i.lines).ttc)],['Reste dû',i=>money(i.status==='annulée'?0:due(i))],['Statut',i=>badge(i.status)]],rows,i=>btn('Ouvrir',`A.inv('${i.id}')`)+(i.status==='brouillon'?btn('Supprimer',`A.delin('${i.id}')`,'d'):''))}
+table([['N°',i=>esc(i.number)],['Client',i=>entityLink('contacts',i.contactId)],['Émission',i=>dateFR(i.issue)],['Échéance',i=>dateFR(i.due)],['Total TTC',i=>money(totals(i.lines).ttc)],['Reste dû',i=>money(i.status==='annulée'?0:due(i))],['Statut',i=>inlineStatus('invoices',i.id,i.status,'Modifier le statut de la facture')]],rows,i=>btn('Ouvrir',`A.inv('${i.id}')`)+(i.status==='brouillon'?btn('Supprimer',`A.delin('${i.id}')`,'d'):''))}
 const rows=sortBy(getAll('quotes').filter(nmHit),'number',-1);
-return head('Facturation','Devis',search()+add)+t+table([['N°',q=>esc(q.number)],['Client',q=>entityLink('contacts',q.contactId)],['Date',q=>dateFR(q.issue)],['Total TTC',q=>money(totals(q.lines).ttc)],['Statut',q=>badge(q.status)]],rows,
+return head('Facturation','Devis',search()+add)+t+table([['N°',q=>esc(q.number)],['Client',q=>entityLink('contacts',q.contactId)],['Date',q=>dateFR(q.issue)],['Total TTC',q=>money(totals(q.lines).ttc)],['Statut',q=>inlineStatus('quotes',q.id,q.status,'Modifier le statut du devis')]],rows,
 q=>btn('Modifier',`A.docEdit('quotes','${q.id}')`)+(q.invoiceId?'':btn('Convertir en facture',`A.convert('${q.id}')`,'p'))+btn('Supprimer',`A.delq('${q.id}')`,'d'))}
 A.delq=id=>ask('Supprimer ce devis ?',()=>{remove('quotes',id);render()});
 A.delin=id=>{const i=getById('invoices',id);if(!i)return;if(i.status!=='brouillon')return notify('Seule une facture brouillon peut être supprimée.');
@@ -1480,7 +2224,7 @@ const kp=`<div class="grid">${kpi('Valeur au prix d\'achat',money(act.reduce((s,
 if(tab==='movements')return head('Stock','Mouvements',search()+btn('Nouveau mouvement','A.edit(\'movements\')','p'))+t+table([['Date',m=>dateFR(m.date)],['Produit',m=>btn(nm('products',m.productId),`A.openEntity('products','${m.productId}')`)],['Type',m=>esc(m.type)],['Quantité',m=>m.qty],['Motif',m=>esc(m.reason)],['Référence',m=>esc(m.ref)]],sortBy(getAll('movements').filter(m=>hit(m,['reason','ref'])||nm('products',m.productId).toLowerCase().includes(ui.q.toLowerCase())),'date',-1))
 const rows=sortBy(ps.filter(p=>hit(p,['name','sku','cat'])&&(!ui.f1||stockState(p)===ui.f1)),'name');
 return head('Stock','Produits et inventaire',search()+sel('f1',['rupture','bas','surstock','ok'],'Tous les états')+btn('Nouveau produit','A.edit(\'products\')','p'))+t+kp+
-table([['Produit',p=>esc(p.name)],['SKU',p=>esc(p.sku)],['Achat',p=>money(p.buy)],['Vente',p=>money(p.sell)],['Stock',p=>p.stock],['Seuil',p=>p.min],['État',p=>badge(stockState(p))],['Statut',p=>badge(p.status)]],rows,
+table([['Produit',p=>esc(p.name)],['SKU',p=>esc(p.sku)],['Achat',p=>money(p.buy)],['Vente',p=>money(p.sell)],['Stock',p=>p.stock],['Seuil',p=>p.min],['État',p=>badge(stockState(p))],['Statut',p=>inlineStatus('products',p.id,p.status,'Modifier le statut du produit')]],rows,
 p=>btn('Mouvement',`A.edit('movements',null,{productId:'${p.id}'})`)+btn('Historique',`A.hist('${p.id}')`)+(p.status==='actif'?crudA('products',p.id):crud('products',p.id)))}
 A.hist=id=>modal('Historique : '+nm('products',id),table([['Date',m=>dateFR(m.date)],['Type',m=>esc(m.type)],['Quantité',m=>m.qty],['Motif',m=>esc(m.reason)]],sortBy(getAll('movements').filter(m=>m.productId===id),'date',-1)),null,true);
 
@@ -1496,11 +2240,11 @@ return null}
 function renderHR(){
 const tab=ui.tab||'employees',t=tabs([['employees','Employés'],['leaves','Congés']],tab);
 if(tab==='leaves')return head('Ressources humaines','Demandes de congés',btn('Nouvelle demande','A.edit(\'leaves\')','p'))+t+
-table([['Employé',l=>entityLink('employees',l.empId)],['Début',l=>dateFR(l.start)],['Fin',l=>dateFR(l.end)],['Jours ouvrés',l=>days(l.start,l.end)],['Statut',l=>badge(l.status)]],sortBy(getAll('leaves'),'start',-1),
+table([['Employé',l=>entityLink('employees',l.empId)],['Début',l=>dateFR(l.start)],['Fin',l=>dateFR(l.end)],['Jours ouvrés',l=>days(l.start,l.end)],['Statut',l=>inlineStatus('leaves',l.id,l.status,'Modifier le statut du congé')]],sortBy(getAll('leaves'),'start',-1),
 l=>(l.status==='en attente'?btn('Valider',`A.leave('${l.id}','validé')`,'p')+btn('Refuser',`A.leave('${l.id}','refusé')`):'')+crud('leaves',l.id));
 const rows=sortBy(getAll('employees').filter(e=>hit(e,['name','role','dept','email'])),'name');
 return head('Ressources humaines','Employés',search()+btn('Nouvel employé','A.edit(\'employees\')','p'))+t+
-table([['Nom',e=>entityLink('employees',e.id,e.name)],['Poste',e=>esc(e.role)],['Service',e=>esc(e.dept)],['Contrat',e=>esc(e.contract)],['Manager',e=>entityLink('employees',e.manager)],['Solde congés',e=>bal(e)+' j'],['Statut',e=>badge(e.status)]],rows,
+table([['Nom',e=>entityLink('employees',e.id,e.name)],['Poste',e=>esc(e.role)],['Service',e=>esc(e.dept)],['Contrat',e=>esc(e.contract)],['Manager',e=>entityLink('employees',e.manager)],['Solde congés',e=>bal(e)+' j'],['Statut',e=>inlineStatus('employees',e.id,e.status,'Modifier le statut de l’employé')]],rows,
 e=>btn('Planning',`A.plan('${e.id}')`)+(e.status==='actif'?crudA('employees',e.id):crud('employees',e.id)))}
 A.leave=(id,s)=>{const l=getById('leaves',id);if(!l)return notify('Demande de congé introuvable.');if(s==='validé'){const error=checkLeaveBalance(l,id);if(error)return notify(error)}update('leaves',id,{status:s});render()};
 A.plan=id=>modal('Planning : '+nm('employees',id),table([['Projet',t=>esc(nm('projects',t.projectId))],['Tâche',t=>esc(t.title)],['Échéance',t=>dateFR(t.due)],['Statut',t=>badge(t.status)]],getAll('tasks').filter(t=>t.assignee===id)),null,true);
@@ -1514,7 +2258,7 @@ const invoiced=sum(open.map(i=>({v:totals(i.lines).ttc})),'v'),encaisse=sum(open
 const rows=sortBy(open,'due');
 return head('Comptabilité','Suivi de facturation et encaissements',btn('Nouvelle facture','A.docEdit(\'invoices\')','p'))+t+
 `<div class="grid">${kpi('Facturé TTC',money(invoiced),'gr')}${kpi('Encaissé',money(encaisse),'gr')}${kpi('Créances',money(receivable),'wn')}${kpi('Factures ouvertes',open.length)}</div>`+
-table([['Facture',i=>esc(i.number)],['Client',i=>entityLink('contacts',i.contactId)],['Émission',i=>dateFR(i.issue)],['Échéance',i=>dateFR(i.due)],['TTC',i=>money(totals(i.lines).ttc)],['Payé',i=>money(paid(i))],['Reste',i=>money(due(i))],['Statut',i=>badge(i.status)]],rows,i=>btn('Ouvrir',`A.inv('${i.id}')`) );
+table([['Facture',i=>esc(i.number)],['Client',i=>entityLink('contacts',i.contactId)],['Émission',i=>dateFR(i.issue)],['Échéance',i=>dateFR(i.due)],['TTC',i=>money(totals(i.lines).ttc)],['Payé',i=>money(paid(i))],['Reste',i=>money(due(i))],['Statut',i=>inlineStatus('invoices',i.id,i.status,'Modifier le statut de la facture')]],rows,i=>btn('Ouvrir',`A.inv('${i.id}')`) );
 }
 if(tab==='overdue'){
 const overdue=getAll('invoices').filter(i=>i.status==='en retard'||(i.status==='partiellement payée'&&i.due<today()));
@@ -1534,11 +2278,11 @@ const taskCard=t=>`<div class="card"><b>${esc(t.title)}</b><br><span class="mu">
 function renderProjects(){
 const tab=ui.tab||'projects',t=tabs([['projects','Projets'],['list','Tâches (liste)'],['kanban','Tâches (kanban)']],tab);
 if(tab==='projects')return head('Projets','Suivi et progression',search()+btn('Nouveau projet','A.edit(\'projects\')','p'))+t+
-table([['Projet',p=>esc(p.name)],['Client',p=>entityLink('contacts',p.clientId)],['Statut',p=>badge(p.status)],['Début',p=>dateFR(p.start)],['Fin',p=>dateFR(p.end)],['Budget',p=>money(p.budget)],['Progression',p=>`<div class="br">${bar(prog(p))}<b>${prog(p)} %</b></div>`]],sortBy(getAll('projects').filter(p=>hit(p,['name'])),'name'),p=>crud('projects',p.id));
+table([['Projet',p=>esc(p.name)],['Client',p=>entityLink('contacts',p.clientId)],['Statut',p=>inlineStatus('projects',p.id,p.status,'Modifier le statut du projet')],['Début',p=>dateFR(p.start)],['Fin',p=>dateFR(p.end)],['Budget',p=>money(p.budget)],['Progression',p=>`<div class="br">${bar(prog(p))}<b>${prog(p)} %</b></div>`]],sortBy(getAll('projects').filter(p=>hit(p,['name'])),'name'),p=>crud('projects',p.id));
 const ts=getAll('tasks').filter(x=>hit(x,['title'])&&(!ui.pid||x.projectId===ui.pid)),ps=`<select aria-label="Projet" onchange="A.f('pid',this.value)"><option value="">Tous les projets</option>${getAll('projects').map(p=>`<option value="${esc(p.id)}"${p.id===ui.pid?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
 const h=head('Projets','Tâches',search()+ps+btn('Nouvelle tâche','A.edit(\'tasks\')','p'))+t;
 if(tab==='kanban')return h+`<div class="kb">${TSTAT.map(s=>`<div><h4>${esc(s)} (${ts.filter(x=>x.status===s).length})</h4>${ts.filter(x=>x.status===s).map(taskCard).join('')}</div>`).join('')}</div>`;
-return h+table([['',x=>`<input type="checkbox" aria-label="Terminée" ${x.status==='terminé'?'checked':''} onchange="A.tick('${x.id}')">`],['Titre',x=>esc(x.title)],['Projet',x=>entityLink('projects',x.projectId)],['Assignée à',x=>entityLink('employees',x.assignee)],['Échéance',x=>dateFR(x.due)],['Priorité',x=>badge(x.prio)],['Statut',x=>badge(x.status)]],ts,x=>crud('tasks',x.id))}
+return h+table([['',x=>`<input type="checkbox" aria-label="Terminée" ${x.status==='terminé'?'checked':''} onchange="A.tick('${x.id}')">`],['Titre',x=>esc(x.title)],['Projet',x=>entityLink('projects',x.projectId)],['Assignée à',x=>entityLink('employees',x.assignee)],['Échéance',x=>dateFR(x.due)],['Priorité',x=>badge(x.prio)],['Statut',x=>inlineStatus('tasks',x.id,x.status,'Modifier le statut de la tâche')]],ts,x=>crud('tasks',x.id))}
 A.setTask=(id,s)=>{const t=getById('tasks',id),p=getById('projects',t.projectId);if(p&&p.status==='terminé'&&s!=='terminé')return notify('Projet terminé : tâche non réouvrable.');update('tasks',id,{status:s});render()};
 A.tick=id=>A.setTask(id,getById('tasks',id).status==='terminé'?'à faire':'terminé');
 A.move=(id,d)=>{const i=TSTAT.indexOf(getById('tasks',id).status)+d;if(i>=0&&i<3)A.setTask(id,TSTAT[i])};
@@ -1589,7 +2333,7 @@ return head('Administration','Réglages de l’application et gestion des donné
 <section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">APPARENCE</span><h3>Thème de l’application</h3></div></div><p class="admin-description">Choisissez une apparence claire ou sombre.</p><div class="admin-theme-options"><button type="button" class="b${theme==='light'?' on':''}" aria-pressed="${theme==='light'}" onclick="A.setAdminTheme('light')">Clair</button><button type="button" class="b${theme==='dark'?' on':''}" aria-pressed="${theme==='dark'}" onclick="A.setAdminTheme('dark')">Sombre</button></div></section>
 <section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">FINANCE</span><h3>Devise de l’application</h3></div></div><p class="admin-description">La devise choisie s’applique à tous les montants affichés. Les valeurs existantes ne sont pas converties.</p><label for="admin-currency">Devise</label><select id="admin-currency" aria-label="Devise de l’application" onchange="A.setCurrency(this.value)">${CURRENCIES.map(c=>`<option value="${c.code}"${c.code===appCurrency?' selected':''}>${esc(c.label)}</option>`).join('')}</select></section>
 <section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">OUTILS</span><h3>Actions rapides</h3></div></div><p class="admin-description">Accédez aux fonctions principales depuis l’administration.</p><div class="admin-actions">${btn('Recherche globale','A.globalSearch()')}${btn('Ajouter un élément','A.quickAdd()','p')}${btn('Actualiser','A.refresh()')}${btn('Exporter CSV','A.exportAll()')}${btn('Imprimer','A.printChooser()')}</div></section>
-<section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">ENTREPRISE</span><h3>${esc(currentWorkspaceName)}</h3></div></div><p class="admin-description">Adresse de contact de l’entreprise, distincte des identifiants individuels.</p><form id="company-email-form"><label for="company-email">E-mail de l’entreprise</label><input id="company-email" name="email" type="email" value="${esc(currentWorkspaceCompanyEmail)}" required><div class="admin-actions"><button type="submit" class="b p">Enregistrer l’adresse</button></div></form><p id="company-email-message" class="auth-error" role="status"></p></section>
+<section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">ENTREPRISE</span><h3>${esc(currentWorkspaceName)}</h3></div></div><div class="company-logo-preview">${currentWorkspaceLogoUrl?`<img src="${esc(currentWorkspaceLogoUrl)}" alt="Logo ${esc(currentWorkspaceName)}">`:'W'}</div><p class="admin-description">Logo et adresse de contact de l’entreprise, distincts des identifiants individuels.</p><form id="company-email-form"><label for="company-email">E-mail de l’entreprise</label><input id="company-email" name="email" type="email" value="${esc(currentWorkspaceCompanyEmail)}" required><div class="admin-actions"><button type="submit" class="b p">Enregistrer l’adresse</button></div></form><p id="company-email-message" class="auth-error" role="status"></p></section>
 <section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">COMPTES MEMBRES</span><h3>Gérer l’équipe</h3></div></div><p class="admin-description">Créez le compte individuel et définissez vous-même son mot de passe (12 à 128 caractères). Aucun e-mail n’est envoyé. Transmettez le mot de passe au membre par un canal sûr ; il pourra le changer dans Mon compte.</p><form id="member-create-form"><label for="member-email">Adresse e-mail individuelle</label><input id="member-email" name="email" type="email" autocomplete="off" placeholder="membre@entreprise.com" required><label for="member-password">Mot de passe initial</label><input id="member-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><label for="member-password-confirm">Confirmer le mot de passe</label><input id="member-password-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><div class="admin-actions"><button type="submit" class="b p">Créer le compte du membre</button></div></form><p id="team-admin-message" class="auth-error" role="alert"></p><div id="member-account-output"></div><h4>Membres actifs</h4><div id="team-members-list" class="team-members-list">Chargement des membres…</div></section>
 <section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">SAUVEGARDE</span><h3>Gestion des données</h3></div></div><p class="admin-description">${recordCount} élément(s) enregistré(s) dans Supabase · Dernière modification : ${esc(saved)}.</p><div class="admin-actions">${btn('Télécharger une sauvegarde','A.backup()','p')}${btn('Restaurer une sauvegarde','A.restore()')}${legacyImportAllowed&&db.meta.legacyImportAvailable?btn('Importer les données locales','A.importLegacy()'):''}</div></section>
 <section class="card admin-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">COMPTE</span><h3>Session active</h3></div></div><p class="admin-description admin-account">${esc(activeUser.email||'Compte connecté')}</p><div class="admin-actions">${btn('Se déconnecter','A.logout()')}</div></section>
@@ -1600,15 +2344,58 @@ return head('Mon compte','Gérez vos identifiants personnels')+
 `<section class="card admin-card account-card"><div class="admin-card-heading"><div><span class="dashboard-eyebrow">CONNEXION INDIVIDUELLE</span><h3>Adresse e-mail</h3></div></div><p class="admin-description admin-account">${esc(activeUser&&activeUser.email||'Compte connecté')}</p><h3>Changer le mot de passe</h3><p class="admin-description">Utilisez un mot de passe personnel d’au moins 12 caractères.</p><form id="account-password-form"><label for="account-new-password">Nouveau mot de passe</label><input id="account-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="12" required><label for="account-confirm-password">Confirmer le mot de passe</label><input id="account-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required><div class="admin-actions"><button type="submit" class="b p">Enregistrer le mot de passe</button></div></form><p id="account-password-message" class="auth-error" role="status"></p><div class="admin-actions">${btn('Se déconnecter','A.logout()')}</div></section>`;
 }
 
+function renderCompanyGate(message=''){
+const screen=$('#auth-screen');if(!screen)return;
+$('#app-shell').hidden=true;screen.hidden=false;
+let savedCompany='';
+try{savedCompany=sessionStorage.getItem(COMPANY_GATE_KEY)||''}catch(error){savedCompany=''}
+const gateMessage=message||companyGateError;
+screen.innerHTML=`<div class="auth-layout"><section class="auth-visual" aria-label="WestPort Transit"><div class="auth-symbol" aria-hidden="true"><span>W</span></div><h1>WESTPORT</h1><p>Bienvenue sur votre plateforme de gestion du transit, de la douane et de la logistique internationale.</p><div class="auth-visual-caption">Votre entreprise · Votre espace sécurisé</div></section><div class="auth-card"><div class="auth-card-header"><div class="auth-card-mark" aria-hidden="true">W</div><span class="auth-security">Accès sécurisé</span></div><div class="auth-intro"><span class="auth-eyebrow">IDENTIFICATION DE L’ENTREPRISE</span><h2>Quelle est votre entreprise ?</h2><p class="auth-description">Saisissez le nom de votre entreprise pour accéder à la page de connexion.</p></div><form id="company-gate-form"><label for="company-gate-name">Nom de l’entreprise *</label><input id="company-gate-name" name="companyName" maxlength="120" autocomplete="organization" value="${esc(savedCompany)}" required><button class="b p" type="submit">Continuer vers la connexion</button></form><p id="company-gate-message" class="auth-error" role="alert">${esc(gateMessage)}</p><button class="auth-switch auth-create-admin" id="company-create-admin" type="button">Créer un compte admin</button></div></div>`;
+const form=$('#company-gate-form'),input=$('#company-gate-name'),messageNode=$('#company-gate-message');
+input.focus();
+form.addEventListener('submit',event=>{
+event.preventDefault();
+const companyName=input.value.trim();
+if(!companyName||companyName.length>120){messageNode.textContent='Saisissez un nom d’entreprise valide.';input.focus();return}
+try{sessionStorage.setItem(COMPANY_GATE_KEY,companyName)}catch(error){notify('Le nom de l’entreprise n’a pas pu être mémorisé pour cette session.')}
+companyGateError='';
+renderAuth('login');
+});
+$('#company-create-admin').addEventListener('click',()=>{
+try{sessionStorage.removeItem(COMPANY_GATE_KEY)}
+catch(error){notify('Impossible de réinitialiser le nom de l’entreprise pour cette session.')}
+renderAuth('register');
+});
+}
+
 function renderAuth(mode='login',message=''){
 authScreenMode=mode;
 const screen=$('#auth-screen');if(!screen)return;
 $('#app-shell').hidden=true;screen.hidden=false;
 const registering=mode==='register';
-screen.innerHTML=`<div class="auth-layout"><section class="auth-visual" aria-label="WestPort Transit"><div class="auth-symbol" aria-hidden="true"><span>W</span></div><h1>WESTPORT</h1><p>Votre espace de gestion du transit, de la douane et de la logistique internationale. Pilotez vos opérations avec précision, sécurité et visibilité.</p><div class="auth-visual-caption">Plateforme professionnelle · Accès sécurisé</div></section><div class="auth-card"><div class="auth-card-header"><div class="auth-card-mark" aria-hidden="true">W</div><span class="auth-security">Accès sécurisé</span></div><div class="auth-intro"><span class="auth-eyebrow">${registering?'NOUVEAU COMPTE':'ESPACE MEMBRE'}</span><h2>${registering?'Créer votre espace':'Bienvenue chez WestPort'}</h2><p class="auth-description">${registering?'Créez le compte admin et l’espace de votre entreprise.':'Utilisez vos accès individuels transmis par votre administrateur.'}</p></div><form id="auth-form">${registering?'<label for="auth-company-name">Nom de l’entreprise</label><input id="auth-company-name" name="companyName" maxlength="120" autocomplete="organization" value="TRANSIT" required>':''}<label for="auth-email">Identifiant individuel *</label><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.com" required><label for="auth-password">Mot de passe *</label><input id="auth-password" name="password" type="password" autocomplete="${registering?'new-password':'current-password'}" placeholder="8 caractères minimum" minlength="8" required>${registering?'<small class="auth-hint">Désactivez « Confirm email » dans Supabase Auth pour éviter l’envoi d’un e-mail. Les comptes collaborateurs sont créés directement.</small>':''}<button class="b p" type="submit">${registering?'Créer le compte admin':'Entrer dans l’espace'}</button></form><p id="auth-message" class="auth-error" role="alert"></p><button class="auth-switch" id="auth-switch" type="button">${registering?'Déjà un compte ? Se connecter':'Créer le compte de l’admin'}</button></div></div>`;
+let companyName='';
+try{companyName=sessionStorage.getItem(COMPANY_GATE_KEY)||''}catch(error){companyName=''}
+if(!registering&&!companyName){renderCompanyGate(message);return}
+screen.innerHTML=`<div class="auth-layout"><section class="auth-visual" aria-label="WestPort Transit"><div class="auth-symbol" aria-hidden="true"><span>W</span></div><h1>WESTPORT</h1><p>Votre espace de gestion du transit, de la douane et de la logistique internationale. Pilotez vos opérations avec précision, sécurité et visibilité.</p><div class="auth-visual-caption">Plateforme professionnelle · Accès sécurisé</div></section><div class="auth-card"><div class="auth-card-header"><div class="auth-card-mark" aria-hidden="true">W</div><span class="auth-security">Accès sécurisé</span></div><div class="auth-intro"><span class="auth-eyebrow">${registering?'NOUVEAU COMPTE':'ESPACE MEMBRE'}</span><h2>${registering?'Créer votre espace':'Bienvenue chez WestPort'}</h2><p class="auth-description">${registering?'Créez le compte admin et l’espace de votre entreprise.':'Utilisez vos accès individuels transmis par votre administrateur.'}</p>${registering?'':`<span class="auth-company-context">${esc(companyName)}</span>`}</div><form id="auth-form">${registering?`<label for="auth-company-name">Nom de l’entreprise</label><input id="auth-company-name" name="companyName" maxlength="120" autocomplete="organization" value="${esc(companyName)}" required><label for="auth-company-logo">Logo de l’entreprise</label><div class="auth-logo-field"><div class="auth-logo-preview" id="auth-logo-preview" aria-hidden="true">W</div><div><input id="auth-company-logo" name="companyLogo" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPEG ou WebP · maximum 10 Mo</small></div></div>`:''}<label for="auth-email">Identifiant individuel *</label><input id="auth-email" name="email" type="email" autocomplete="email" required><label for="auth-password">Mot de passe *</label><input id="auth-password" name="password" type="password" autocomplete="${registering?'new-password':'current-password'}" minlength="8" required>${registering?'<small class="auth-hint">Désactivez « Confirm email » dans Supabase Auth pour éviter l’envoi d’un e-mail. Les comptes collaborateurs sont créés directement.</small>':''}<button class="b p" type="submit">${registering?'Créer le compte admin':'Entrer dans l’espace'}</button></form><p id="auth-message" class="auth-error" role="alert"></p><button class="auth-switch" id="auth-switch" type="button">${registering?'Déjà un compte ? Se connecter':'Créer le compte de l’admin'}</button>${registering?'':'<button class="auth-company-change" id="auth-company-change" type="button">Changer le nom de l’entreprise</button>'}</div></div>`;
 const form=$('#auth-form'),messageNode=$('#auth-message');
 if(message)messageNode.textContent=message;
+if(registering){
+const logoInput=$('#auth-company-logo'),logoPreview=$('#auth-logo-preview');
+if(logoInput&&logoPreview)logoInput.addEventListener('change',()=>{
+const file=logoInput.files&&logoInput.files[0];
+if(!file){logoPreview.innerHTML='W';return}
+const reader=new FileReader();
+reader.onload=()=>{logoPreview.innerHTML=`<img src="${esc(String(reader.result))}" alt="Aperçu du logo">`};
+reader.readAsDataURL(file);
+});
+}
 $('#auth-switch').addEventListener('click',()=>renderAuth(registering?'login':'register'));
+const companyChange=$('#auth-company-change');
+if(companyChange)companyChange.addEventListener('click',()=>{
+try{sessionStorage.removeItem(COMPANY_GATE_KEY)}
+catch(error){notify('Impossible de réinitialiser le nom de l’entreprise pour cette session.')}
+renderCompanyGate();
+});
 form.addEventListener('submit',async event=>{
 event.preventDefault();const button=form.querySelector('button[type="submit"]'),email=form.elements.email.value.trim().toLowerCase(),password=form.elements.password.value,companyName=registering?form.elements.companyName.value.trim():'';
 if(password.length<8){messageNode.textContent='Le mot de passe doit contenir au moins 8 caractères.';return}
@@ -1617,7 +2404,9 @@ button.disabled=true;messageNode.textContent='';authFlowPending=true;
 let sessionCreated=false;
 try{
 const emailRedirectTo=window.location.origin==='null'?undefined:window.location.origin+window.location.pathname;
-const result=registering?await cloudClient.auth.signUp({email,password,options:{data:{company_name:companyName},emailRedirectTo}}):await cloudClient.auth.signInWithPassword({email,password});
+const logoFile=registering&&form.elements.companyLogo?form.elements.companyLogo.files[0]:null;
+const companyLogo=registering?await resizeCompanyLogo(logoFile):'';
+const result=registering?await cloudClient.auth.signUp({email,password,options:{data:{company_name:companyName,company_logo:companyLogo},emailRedirectTo}}):await cloudClient.auth.signInWithPassword({email,password});
 if(result.error)throw result.error;
 if(registering&&!result.data.session){authFlowPending=false;renderAuth('login','Aucune session créée. Désactivez « Confirm email » dans Supabase : Authentication > Sign In / Providers > Email, puis réessayez.');return}
 sessionCreated=Boolean(result.data.session);
@@ -1670,6 +2459,11 @@ function updateSyncIndicator(){const label=$('#sync-label');if(label)label.textC
 
 async function activateUser(user){
 if(!user||readyUserId===user.id)return;
+const enteredCompany=companyGateName();
+if(!enteredCompany){
+renderCompanyGate('Saisissez le nom de votre entreprise avant de vous connecter.');
+return;
+}
 if(workspaceLoading&&workspaceLoadingUserId===user.id)return workspaceLoading;
 if(activeUser&&activeUser.id!==user.id)stopMessageSync();
 activeUser=user;appReady=false;readyUserId=null;syncStatus='idle';$('#app-shell').hidden=true;workspaceLoadingUserId=user.id;
@@ -1678,24 +2472,33 @@ const{data:membership,error:membershipError}=await cloudClient.from('erp_members
 if(activeUser?.id!==user.id)return;
 if(membershipError){renderAuth('login','Impossible de vérifier l’accès à l’entreprise. Vérifiez la configuration SQL Supabase : '+membershipError.message);return}
 if(!membership){
-currentWorkspaceId=null;currentWorkspaceName='';currentWorkspaceCompanyEmail='';membershipRole='member';legacyImportAllowed=false;
+currentWorkspaceId=null;currentWorkspaceName='';currentWorkspaceCompanyEmail='';currentWorkspaceLogoUrl='';membershipRole='member';legacyImportAllowed=false;
 const{data:setupStatus,error:setupStatusError}=await cloudClient.functions.invoke('manage-member',{body:{action:'setup-status'}});
 if(setupStatusError){renderAuth('login','Impossible de vérifier la configuration de l’entreprise : '+(await functionErrorMessage(setupStatusError)));return}
 if(setupStatus&&setupStatus.canCreateCompany===true)renderWorkspaceSetup(user);
 else renderAuth('login','Ce compte n’est pas attribué à l’entreprise. Demandez à l’admin de créer votre compte.');
 return;
 }
-const{data:workspace,error:workspaceError}=await cloudClient.from('erp_workspaces').select('id,name,company_email,payload').eq('id',membership.workspace_id).single();
+const{data:workspace,error:workspaceError}=await cloudClient.from('erp_workspaces').select('id,name,company_email,logo_url,payload').eq('id',membership.workspace_id).single();
 if(activeUser?.id!==user.id)return;
 if(workspaceError){renderAuth('login','Impossible de charger l’espace d’entreprise : '+workspaceError.message);return}
-if(!workspace||typeof workspace.id!=='string'||typeof workspace.name!=='string'||typeof workspace.company_email!=='string'){renderAuth('login','L’espace d’entreprise est invalide. Contactez l’administrateur.');return}
+if(!workspace||typeof workspace.id!=='string'||typeof workspace.name!=='string'||typeof workspace.company_email!=='string'||typeof workspace.logo_url!=='string'){renderAuth('login','L’espace d’entreprise est invalide. Contactez l’administrateur.');return}
+if(normalizeCompanyName(enteredCompany)!==normalizeCompanyName(workspace.name)){
+companyGateError='Ce nom d’entreprise ne correspond pas au compte connecté. Vérifiez le nom puis réessayez.';
+try{sessionStorage.removeItem(COMPANY_GATE_KEY)}
+catch(error){notify('Impossible de réinitialiser le nom de l’entreprise pour cette session.')}
+await cloudClient.auth.signOut();
+renderCompanyGate(companyGateError);
+return;
+}
 const payload=workspace.payload,isEmptyWorkspace=payload&&typeof payload==='object'&&!Array.isArray(payload)&&Object.keys(payload).length===0;
 if(isEmptyWorkspace)db=emptyDb();
 else{
-if(!payload||typeof payload!=='object'||COLS.some(col=>!Array.isArray(payload[col])||payload[col].some(record=>!record||typeof record!=='object'||typeof record.id!=='string'))){renderAuth('login','Les données de l’entreprise sont incomplètes ou invalides. Contactez l’administrateur.');return}
+if(!payload||typeof payload!=='object'||COLS.some(col=>payload[col]!==undefined&&(!Array.isArray(payload[col])||payload[col].some(record=>!record||typeof record!=='object'||typeof record.id!=='string')))){renderAuth('login','Les données de l’entreprise sont incomplètes ou invalides. Contactez l’administrateur.');return}
 db=migrate(payload);
 }
 currentWorkspaceId=workspace.id;currentWorkspaceName=workspace.name;currentWorkspaceCompanyEmail=workspace.company_email;membershipRole=membership.role;
+currentWorkspaceLogoUrl=workspace.logo_url;
 legacyImportAllowed=false;
 db.meta.tenantId=workspace.id;db.meta.user=user.email||'Utilisateur';db.meta.workspaceName=workspace.name;
 COLS.forEach(col=>db[col].forEach(record=>{record.tenantId=workspace.id}));
@@ -1722,15 +2525,18 @@ const key=window.NEXUS_SUPABASE_ANON_KEY;
 if(!url||!key||url.includes('YOUR-PROJECT')||key.includes('YOUR-ANON-KEY'))return showConfigurationError('Supabase n’est pas encore configuré.');
 if(!window.supabase||typeof window.supabase.createClient!=='function')return showConfigurationError('La bibliothèque Supabase ne peut pas être chargée. Vérifiez votre connexion Internet.');
 try{cloudClient=window.supabase.createClient(url,key)}catch(error){return showConfigurationError('La configuration Supabase est invalide : '+error.message)}
-cloudClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{if(session){if(!authFlowPending)activateUser(session.user)}else if(activeUser){stopMessageSync();activeUser=null;currentWorkspaceId=null;currentWorkspaceName='';currentWorkspaceCompanyEmail='';membershipRole='member';readyUserId=null;appReady=false;authFlowPending=false;syncStatus='idle';legacyImportAllowed=false;db=null;$('#app-shell').hidden=true;renderAuth('login')}},0)});
+cloudClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{if(session){if(!authFlowPending)activateUser(session.user)}else if(activeUser){stopMessageSync();activeUser=null;currentWorkspaceId=null;currentWorkspaceName='';currentWorkspaceCompanyEmail='';currentWorkspaceLogoUrl='';membershipRole='member';readyUserId=null;appReady=false;authFlowPending=false;syncStatus='idle';legacyImportAllowed=false;db=null;$('#app-shell').hidden=true;renderAuth('login')}},0)});
 cloudClient.auth.getSession().then(({data,error})=>{
 if(error){renderAuth('login','Erreur de session : '+error.message);return}
-if(data.session)activateUser(data.session.user);else renderAuth('login');
+if(data.session){
+if(!companyGateName())renderCompanyGate('Saisissez le nom de votre entreprise avant de reprendre la session.');
+else activateUser(data.session.user);
+}else renderAuth('login');
 }).catch(error=>renderAuth('login','Impossible de vérifier la session : '+error.message));
 }
 
 /* ===== ROUTEUR ET RENDU CENTRAL ===== */
-const RENDER={dashboard:renderDashboard,crm:renderCRM,billing:renderBilling,stock:renderStock,hr:renderHR,acc:renderAcc,projects:renderProjects,docs:renderDocs,chat:renderChat,account:renderAccount,admin:renderAdmin};
+const RENDER={dashboard:renderDashboard,crm:renderCRM,transit:renderTransitFiles,containers:renderContainers,customs:renderCustoms,billing:renderBilling,stock:renderStock,hr:renderHR,acc:renderAcc,projects:renderProjects,docs:renderDocs,chat:renderChat,account:renderAccount,admin:renderAdmin};
 const badges=()=>({billing:getAll('invoices').filter(i=>i.status==='en retard').length,stock:alerts().length,hr:getAll('leaves').filter(l=>l.status==='en attente').length,
 chat:currentRoute==='chat'?0:getAll('messages').filter(m=>m.author!==db.meta.user&&m.ts>db.meta.seenChat).length});
 function render(){
@@ -1746,7 +2552,7 @@ const b=badges();
 const active=MODULES.find(m=>m.k===currentRoute)||MODULES[0],saved=db.meta.saved?new Date(db.meta.saved).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
 const topbar=$('#app-topbar');topbar.style.display=currentRoute==='dashboard'?'none':'';topbar.innerHTML=currentRoute==='dashboard'?'':`<div class="topbar-crumb"><span>MODULE ACTIF</span><b>${esc(active.l)}</b></div><div class="topbar-actions"><span class="save-indicator"><i class="save-dot"></i><span id="sync-label">${esc(syncStatusText())}</span></span><time class="topbar-date" id="live-clock">${clockLabel()}</time></div>`;
 const availableModules=membershipRole==='admin'?MODULES:MODULES.filter(m=>m.k!=='admin');
-$('#side').innerHTML=`<nav class="module-nav" aria-label="Modules"><div class="module-logo"><div class="transit-wordmark" aria-label="WestPort"><span>W</span></div></div>${availableModules.map(m=>`<button type="button" class="nv${m.k===currentRoute?' on':''}" onclick="A.go('${m.k}')"${m.k===currentRoute?' aria-current="page"':''}><span>${esc(m.l)}</span>${b[m.k]?`<span class="bdg" aria-label="${b[m.k]} nouveauté(s)">${b[m.k]}</span>`:''}</button>`).join('')}</nav>`;
+$('#side').innerHTML=`<nav class="module-nav" aria-label="Modules"><div class="module-logo">${currentWorkspaceLogoUrl?`<img src="${esc(currentWorkspaceLogoUrl)}" alt="Logo ${esc(currentWorkspaceName)}">`:`<div class="transit-wordmark" aria-label="WestPort"><span>W</span></div>`}</div>${availableModules.map(m=>`<button type="button" class="nv${m.k===currentRoute?' on':''}" onclick="A.go('${m.k}')"${m.k===currentRoute?' aria-current="page"':''}><span>${esc(m.l)}</span>${b[m.k]?`<span class="bdg" aria-label="${b[m.k]} nouveauté(s)">${b[m.k]}</span>`:''}</button>`).join('')}</nav>`;
 if(q){const e=$('#q');e&&(e.focus(),e.setSelectionRange(pos,pos))}}
 initializeCloud();
 setInterval(()=>{const clock=$('#live-clock');if(clock)clock.textContent=clockLabel()},60*1000);
