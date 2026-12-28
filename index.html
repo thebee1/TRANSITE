@@ -1430,6 +1430,26 @@ if(attempt<attempts)await new Promise(resolve=>setTimeout(resolve,300*attempt));
 }
 return{data:null,error:lastError};
 }
+function edgeFunctionUrl(){
+const configured=typeof window.NEXUS_SUPABASE_URL==='string'?window.NEXUS_SUPABASE_URL.trim():'';
+if(!configured)return '';
+return (/^https?:\/\//i.test(configured)?configured:'https://'+configured).replace(/\/+$/,'')+'/functions/v1/manage-member';
+}
+async function edgeFunctionRequest(body,accessToken){
+const response=await fetch(edgeFunctionUrl(),{
+method:'POST',
+headers:{
+'Content-Type':'application/json',
+apikey:window.NEXUS_SUPABASE_ANON_KEY
+},
+body:JSON.stringify({...body,accessToken})
+});
+let data;
+try{data=await response.json()}
+catch(error){throw new Error('Réponse invalide de la fonction Supabase.')}
+if(!response.ok)throw new Error(data&&data.error?data.error:'La fonction Supabase a échoué.');
+return data;
+}
 async function refreshMembershipAfterNetworkFailure(userId){
 try{
 const refresh=await cloudClient.auth.refreshSession();
@@ -1569,8 +1589,10 @@ payload.messages=payload.messages.filter(message=>!remoteChatMessageIds.has(mess
 syncStatus='pending';updateSyncIndicator();
 remoteSaveQueue=remoteSaveQueue.then(async()=>{
 if(!activeUser||activeUser.id!==userId||currentWorkspaceId!==workspaceId)return;
-const{error}=await cloudClient.from('erp_workspaces').update({payload:payload,updated_at:new Date().toISOString()}).eq('id',workspaceId).select('id').single();
-if(error)throw error;
+const session=await cloudClient.auth.getSession();
+const accessToken=session.data.session&&session.data.session.access_token;
+if(!accessToken)throw new Error('Session utilisateur requise.');
+await edgeFunctionRequest({action:'workspace-save',payload,updatedAt:new Date().toISOString()},accessToken);
 if(revision===saveRevision){syncStatus='synced';updateSyncIndicator()}
 }).catch(error=>{if(revision===saveRevision){syncStatus='error';updateSyncIndicator();console.error('Supabase workspace synchronization failed:',error);notify('Synchronisation impossible : '+error.message)}});
 }
@@ -1611,12 +1633,16 @@ if(currentRoute==='chat')refreshChatMessages();
 })
 .subscribe(status=>{
 if(status==='SUBSCRIBED'){
-cloudClient.from('erp_messages').select('id,author,content,link,ts').eq('workspace_id',workspaceId).order('ts',{ascending:true}).then(({data,error})=>{
+cloudClient.auth.getSession().then(async session=>{
+const accessToken=session.data.session&&session.data.session.access_token;
+if(!accessToken)throw new Error('Session utilisateur requise.');
+return edgeFunctionRequest({action:'messages-load'},accessToken);
+}).then(data=>{
 if(!appReady||currentWorkspaceId!==workspaceId||!db)return;
-if(error){console.error('Supabase message catch-up failed:',error);notify('Impossible de vérifier les derniers messages : '+error.message);return}
-if(!Array.isArray(data)){notify('La liste des messages Supabase est invalide.');return}
+const messages=data&&data.messages;
+if(!Array.isArray(messages)){notify('La liste des messages Supabase est invalide.');return}
 const previousCount=db.messages.length;
-try{mergeRemoteMessages(data,workspaceId)}catch(error){console.error('Invalid Supabase catch-up message:',error);notify(error.message);return}
+try{mergeRemoteMessages(messages,workspaceId)}catch(error){console.error('Invalid Supabase catch-up message:',error);notify(error.message);return}
 if(currentRoute==='chat'&&db.messages.length>previousCount)refreshChatMessages();
 }).catch(error=>{console.error('Supabase message catch-up failed:',error);notify('Impossible de vérifier les derniers messages : '+error.message)});
 }
@@ -2356,9 +2382,11 @@ if(!appReady||!currentWorkspaceId||!activeUser||!cloudClient)return notify('Impo
 if(text.length>4000)return notify('Le message ne peut pas dépasser 4 000 caractères.'),false;
 const workspaceId=currentWorkspaceId,userId=activeUser.id,message={id:uid(),tenantId:workspaceId,author:activeUser.email||'Utilisateur',text,link:ui.chat,ts:Date.now()},submit=f.querySelector('button[type="submit"]');
 if(submit)submit.disabled=true;
-cloudClient.from('erp_messages').insert({id:message.id,workspace_id:workspaceId,author:message.author,content:message.text,link:message.link,ts:message.ts})
-.then(({error})=>{
-if(error)throw error;
+cloudClient.auth.getSession().then(session=>{
+const accessToken=session.data.session&&session.data.session.access_token;
+if(!accessToken)throw new Error('Session utilisateur requise.');
+return edgeFunctionRequest({action:'messages-send',message:{id:message.id,author:message.author,content:message.text,link:message.link,ts:message.ts}},accessToken);
+}).then(()=>{
 if(activeUser?.id!==userId||currentWorkspaceId!==workspaceId||!db)return;
 remoteChatMessageIds.add(message.id);
 if(!db.messages.some(existing=>existing.id===message.id))db.messages.push(message);
@@ -2483,8 +2511,10 @@ event.preventDefault();const button=form.querySelector('button[type="submit"]'),
 if(!name||name.length>120){messageNode.textContent='Saisissez un nom d’entreprise valide.';return}
 button.disabled=true;messageNode.textContent='';authFlowPending=true;
 try{
-const{error}=await cloudClient.functions.invoke('manage-member',{body:{action:'create-company',name}});
-if(error)throw error;
+const session=await cloudClient.auth.getSession();
+const accessToken=session.data.session&&session.data.session.access_token;
+if(!accessToken)throw new Error('Session utilisateur requise.');
+await edgeFunctionRequest({action:'create-company',name},accessToken);
 authFlowPending=false;await activateUser(user);
 }catch(error){authFlowPending=false;messageNode.textContent=await functionErrorMessage(error)}
 finally{authFlowPending=false;button.disabled=false}
@@ -2516,43 +2546,34 @@ if(workspaceLoading&&workspaceLoadingUserId===user.id)return workspaceLoading;
 if(activeUser&&activeUser.id!==user.id)stopMessageSync();
 activeUser=user;appReady=false;readyUserId=null;syncStatus='idle';$('#app-shell').hidden=true;workspaceLoadingUserId=user.id;
 workspaceLoading=(async()=>{
-let membershipResult=await retryNetworkOperation(()=>cloudClient.from('erp_memberships').select('workspace_id,role').eq('user_id',user.id).maybeSingle());
-let membership=membershipResult.data, membershipError=membershipResult.error;
-if(activeUser?.id!==user.id)return;
-if(membershipError){
-if(isNetworkFailure(membershipError)){
-const refreshed=await refreshMembershipAfterNetworkFailure(user.id);
-if(refreshed.sessionExpired){
+const sessionResult=await cloudClient.auth.getSession();
+const accessToken=sessionResult.data.session&&sessionResult.data.session.access_token;
+if(!accessToken){
 renderAuth('login','Votre session a expiré. Reconnectez-vous pour accéder à l’entreprise.');
 return;
 }
-if(refreshed.networkFailure){
-renderAuth('login','Connexion réseau à Supabase interrompue. Vérifiez votre connexion Internet, puis rechargez la page.');
-return;
+const statusResult=await retryNetworkOperation(async()=>{
+try{return{data:await edgeFunctionRequest({action:'session-status'},accessToken),error:null}}
+catch(error){return{data:null,error}}
+});
+if(activeUser?.id!==user.id)return;
+if(statusResult.error){
+const networkMessage=isNetworkFailure(statusResult.error)?'Connexion réseau à Supabase interrompue. Vérifiez votre connexion Internet, puis rechargez la page.':'Impossible de vérifier l’accès à l’entreprise : '+statusResult.error.message;
+renderAuth('login',networkMessage);return;
 }
-if(refreshed.membership.error){
-renderAuth('login','Impossible de vérifier l’accès à l’entreprise : '+refreshed.membership.error.message);
-return;
-}
-membership=refreshed.membership.data;
-}else{
-renderAuth('login','Impossible de vérifier l’accès à l’entreprise. Vérifiez la configuration SQL Supabase : '+membershipError.message);return;
-}
-}
+const membership=statusResult.data&&statusResult.data.membership;
 if(!membership){
 currentWorkspaceId=null;currentWorkspaceName='';currentWorkspaceCompanyEmail='';currentWorkspaceLogoUrl='';membershipRole='member';legacyImportAllowed=false;
-const{data:setupStatus,error:setupStatusError}=await cloudClient.functions.invoke('manage-member',{body:{action:'setup-status'}});
-if(setupStatusError){renderAuth('login','Impossible de vérifier la configuration de l’entreprise : '+(await functionErrorMessage(setupStatusError)));return}
+let setupStatus;
+try{setupStatus=await edgeFunctionRequest({action:'setup-status'},accessToken)}
+catch(error){renderAuth('login','Impossible de vérifier la configuration de l’entreprise : '+error.message);return}
 if(setupStatus&&setupStatus.canCreateCompany===true)renderWorkspaceSetup(user);
 else renderAuth('login','Ce compte n’est pas attribué à l’entreprise. Demandez à l’admin de créer votre compte.');
 return;
 }
-const{data:workspace,error:workspaceError}=await retryNetworkOperation(()=>cloudClient.from('erp_workspaces').select('id,name,company_email,logo_url,payload').eq('id',membership.workspace_id).single());
+const workspace=statusResult.data&&statusResult.data.workspace;
+const remoteMessages=statusResult.data&&statusResult.data.messages;
 if(activeUser?.id!==user.id)return;
-if(workspaceError){
-const networkMessage=isNetworkFailure(workspaceError)?'Connexion réseau à Supabase interrompue. Vérifiez votre connexion Internet, puis rechargez la page.':'Impossible de charger l’espace d’entreprise : '+workspaceError.message;
-renderAuth('login',networkMessage);return;
-}
 if(!workspace||typeof workspace.id!=='string'||typeof workspace.name!=='string'||typeof workspace.company_email!=='string'||typeof workspace.logo_url!=='string'){renderAuth('login','L’espace d’entreprise est invalide. Contactez l’administrateur.');return}
 if(normalizeCompanyName(enteredCompany)!==normalizeCompanyName(workspace.name)){
 companyGateError='Ce nom d’entreprise ne correspond pas au compte connecté. Vérifiez le nom puis réessayez.';
@@ -2573,9 +2594,6 @@ currentWorkspaceLogoUrl=workspace.logo_url;
 legacyImportAllowed=false;
 db.meta.tenantId=workspace.id;db.meta.user=user.email||'Utilisateur';db.meta.workspaceName=workspace.name;
 COLS.forEach(col=>db[col].forEach(record=>{record.tenantId=workspace.id}));
-const{data:remoteMessages,error:remoteMessagesError}=await cloudClient.from('erp_messages').select('id,author,content,link,ts').eq('workspace_id',workspace.id).order('ts',{ascending:true});
-if(activeUser?.id!==user.id)return;
-if(remoteMessagesError){renderAuth('login','Impossible de charger les messages partagés : '+remoteMessagesError.message+'. Vérifiez que supabase-messaging-migration.sql a été exécuté dans Supabase.');return}
 if(!Array.isArray(remoteMessages)){renderAuth('login','La liste des messages Supabase est invalide. Vérifiez la migration de Communication.');return}
 try{remoteChatMessageIds=new Set();mergeRemoteMessages(remoteMessages,workspace.id)}
 catch(error){renderAuth('login','Impossible de lire les messages partagés : '+error.message);return}
